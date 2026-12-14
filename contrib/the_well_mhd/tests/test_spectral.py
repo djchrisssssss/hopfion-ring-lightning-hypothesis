@@ -3,6 +3,11 @@
 import numpy as np
 import pytest
 
+from hopfion_well.helicity import (
+    compute_cross_helicity,
+    compute_fractional_helicity,
+    compute_magnetic_helicity,
+)
 from hopfion_well.spectral import (
     compute_shell_spectrum,
     compute_magnetic_energy_spectrum,
@@ -64,7 +69,7 @@ class TestShellSpectrum:
 
 class TestMagneticEnergySpectrum:
     def test_uniform_field(self):
-        """Uniform field has all energy at k=0 (not binned)."""
+        """Uniform field has all energy at k=0 in the first bin."""
         N = 16
         B = np.zeros((3, N, N, N))
         B[2] = 1.0  # uniform Bz
@@ -145,12 +150,67 @@ class TestHelicalDecomposition:
         B = np.stack([Bx, By, Bz])
 
         result = compute_helical_decomposition(B, dx=dx)
-        # The dominant modes should have nonzero realizability
-        # (ABC flow is maximally helical, but binning and normalization
-        # reduce the measured ratio)
-        dominant = result.E_B > 0.1 * np.max(result.E_B)
-        if np.any(dominant):
-            assert np.mean(result.realizability_ratio[dominant]) > 0.05
+        dominant = np.argmax(result.E_B)
+        assert result.E_B[dominant] == pytest.approx(1.5)
+        assert result.E_plus[dominant] == pytest.approx(1.5)
+        assert result.E_minus[dominant] == pytest.approx(0.0, abs=1e-14)
+        assert result.H_m_spectrum[dominant] == pytest.approx(3.0)
+        assert result.realizability_ratio[dominant] == pytest.approx(1.0)
+
+    @pytest.mark.parametrize("shape", [(8, 10, 12), (9, 11, 13), (7, 8, 9)])
+    def test_parseval_for_all_spectra(self, shape):
+        rng = np.random.default_rng(57)
+        B, v = rng.standard_normal((2, 3, *shape))
+        dx = 0.43
+        volume = np.prod(shape) * dx**3
+        snapshot = compute_magnetic_helicity(B, dx)
+        spectrum = compute_helical_decomposition(B, dx, v=v)
+        _, E_B = compute_magnetic_energy_spectrum(B, dx)
+        np.testing.assert_allclose(spectrum.E_B, E_B, atol=1e-15)
+        assert E_B.sum() == pytest.approx(0.5 * np.mean(np.sum(B**2, axis=0)))
+        assert spectrum.H_m_spectrum.sum() == pytest.approx(snapshot.global_helicity / volume)
+        assert spectrum.H_c_spectrum.sum() == pytest.approx(compute_cross_helicity(v, B, dx) / volume)
+        assert spectrum.P_h.sum() == pytest.approx(np.mean(snapshot.helicity_density**2))
+        single = compute_helical_decomposition(B, dx, n_bins=1)
+        assert single.realizability_ratio[0] == pytest.approx(abs(compute_fractional_helicity(B, dx)))
+
+    def test_shell_signed_cancellation(self):
+        # A positive unit wave and a negative double-wavenumber wave have
+        # identical energy and modal helicities +1 and -1/2.
+        n = 15
+        dx = 2 * np.pi / n
+        z = np.broadcast_to(np.arange(n) * dx, (n, n, n))
+        B = np.stack([
+            np.cos(z) + np.cos(2 * z),
+            -np.sin(z) + np.sin(2 * z),
+            np.zeros_like(z),
+        ])
+        spectrum = compute_helical_decomposition(B, dx, n_bins=1)
+        assert spectrum.H_m_spectrum[0] == pytest.approx(0.5)
+        assert spectrum.realizability_ratio[0] == pytest.approx(1 / 3)
+
+    @pytest.mark.parametrize("n", [10, 14, 15])
+    def test_no_helicity_from_roundoff_at_null_modes(self, n):
+        B = np.full((3, n, n, n), 0.127)
+        B[1] = 0.339
+        B[2] = 0.425
+        if n % 2 == 0:
+            B[1] += (-1.0)**np.arange(n)
+        assert compute_fractional_helicity(B) == 0.0
+        spectrum = compute_helical_decomposition(B)
+        np.testing.assert_allclose(spectrum.realizability_ratio, 0.0)
+
+    def test_nyquist_corner_at_last_edge(self):
+        n = 8
+        B = np.zeros((3, n, n, n))
+        B[1] = (-1.0)**np.indices(B.shape[1:]).sum(axis=0)
+        B[0] = 2  # DC
+        spectrum = compute_helical_decomposition(B)
+        assert spectrum.E_B[0] == pytest.approx(2.0)
+        assert spectrum.E_B[-1] == pytest.approx(0.5)
+        np.testing.assert_allclose(spectrum.realizability_ratio, 0.0)
+        np.testing.assert_allclose(spectrum.H_m_spectrum, 0.0)
+        np.testing.assert_allclose(spectrum.E_plus, spectrum.E_minus)
 
 
 class TestCrossHelicitySpectrum:

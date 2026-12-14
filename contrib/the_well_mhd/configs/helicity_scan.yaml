@@ -1,4 +1,4 @@
-# Configuration for helicity survey across all MHD trajectories
+# Reference only. The CLI reads flags and scans single snapshots in dataset order.
 
 scan:
   datasets:
@@ -13,23 +13,14 @@ scan:
     dx: 1.0  # Grid spacing (code units)
     gauge: coulomb  # Coulomb gauge for vector potential
 
-  topology_detection:
-    sigma_threshold: 3.0  # Standard deviations for detection
-    min_volume: 8  # Minimum structure volume in grid cells
-    ring_threshold: 0.3  # Inertia tensor threshold for ring classification
-    tube_threshold: 3.0  # Inertia tensor threshold for tube classification
-
-  tracking:
-    max_distance: 10.0  # Maximum centroid displacement between frames
-    overlap_threshold: 0.3  # Minimum volume similarity for matching
+  morphology:
+    sigma_threshold: 3.0
+    min_volume: 8
+    foreground_connectivity: 6
+    wrap_faces: false
+    ring_min_I3_I2: 1.4  # Also require exactly one tunnel and no cavities
+    tube_max_I1_I2: 0.35
 
   output:
     save_dir: "results/"
-    save_helicity_fields: false  # Save full h(x) fields (large!)
-    save_timeseries: true
-    save_structure_catalog: true
-
-  spectral:
-    n_bins: 32
-    compute_helical_decomposition: true
-    compute_cross_helicity: true
+    catalog_limit: 50

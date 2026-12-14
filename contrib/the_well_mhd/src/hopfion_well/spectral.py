@@ -1,10 +1,9 @@
-"""Spectral analysis of magnetic field topology.
+"""Shell sums for real periodic magnetic fields.
 
-Implements:
-- Helicity power spectrum P_h(k)
-- Cross-helicity spectrum H_c(k)
-- Helical decomposition of magnetic energy E_B(k) = E⁺(k) + E⁻(k)
-- Realizability bound check |H_m(k)| ≤ 2k E_B(k)
+Fourier coefficients use forward normalization. Summing spectra over bins
+gives volume averages, with no factor of shell width or box volume. Thus
+Σ E_B = ⟨|B|²⟩/2, Σ H_m = H_m/V, Σ H_c = H_c/V and Σ P_h = ⟨(A·B)²⟩.
+Wavenumbers are angular frequencies per length unit.
 
 References:
     Moffatt (1978) Magnetic Field Generation in Electrically Conducting Fluids
@@ -19,19 +18,28 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 
+from .helicity import (
+    _SPATIAL_AXES,
+    _helical_modes,
+    _rfft_weights,
+    _wavevectors,
+    compute_helicity_density,
+    compute_vector_potential,
+)
+
 
 @dataclass
 class SpectralAnalysis:
-    """Result of spectral topology analysis."""
+    """Shell sums, with cross helicity set to zero unless velocity is supplied."""
 
-    k_bins: NDArray[np.float64]  # Wavenumber bin centers
-    E_B: NDArray[np.float64]  # Magnetic energy spectrum
-    E_plus: NDArray[np.float64]  # Positive helicity energy spectrum
-    E_minus: NDArray[np.float64]  # Negative helicity energy spectrum
-    H_m_spectrum: NDArray[np.float64]  # Magnetic helicity spectrum
-    H_c_spectrum: NDArray[np.float64]  # Cross-helicity spectrum (if v provided)
-    P_h: NDArray[np.float64]  # Helicity density power spectrum
-    realizability_ratio: NDArray[np.float64]  # |H_m(k)| / (2k E_B(k))
+    k_bins: NDArray[np.float64]
+    E_B: NDArray[np.float64]
+    E_plus: NDArray[np.float64]
+    E_minus: NDArray[np.float64]
+    H_m_spectrum: NDArray[np.float64]
+    H_c_spectrum: NDArray[np.float64]
+    P_h: NDArray[np.float64]
+    realizability_ratio: NDArray[np.float64]
 
 
 def compute_shell_spectrum(
@@ -39,34 +47,31 @@ def compute_shell_spectrum(
     k_mag: NDArray[np.float64],
     n_bins: int | None = None,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """Bin a spectral quantity into spherical shells.
+    """Sum a real spectral quantity in radial bins, including the final edge.
 
-    Args:
-        field_hat: Spectral field values, shape matching k_mag.
-        k_mag: Wavenumber magnitude array.
-        n_bins: Number of bins. Defaults to N//2.
-
-    Returns:
-        k_bins: Bin center wavenumbers.
-        spectrum: Binned spectrum values.
+    Values from a half-space FFT must already include conjugate weights.
+    The final axis length alone cannot distinguish odd and even input sizes.
     """
-    k_max = np.max(k_mag)
     if n_bins is None:
-        n_bins = max(int(k_max / (2 * np.pi) * np.cbrt(np.prod(k_mag.shape))), 1)
-        n_bins = min(n_bins, k_mag.shape[-1])
+        n_bins = k_mag.shape[-1]
+    if n_bins < 1:
+        raise ValueError("n_bins must be positive")
+    k_max = float(k_mag.max())
+    if k_max == 0:
+        spectrum = np.zeros(n_bins)
+        spectrum[0] = np.sum(field_hat.real)
+        return np.zeros(n_bins), spectrum
 
-    dk = k_max / n_bins
-    k_bins = np.arange(1, n_bins + 1) * dk - dk / 2
-    spectrum = np.zeros(n_bins)
+    spectrum, edges = np.histogram(
+        k_mag, bins=n_bins, range=(0, k_max), weights=field_hat.real
+    )
+    return (edges[:-1] + edges[1:]) / 2, spectrum
 
-    for i in range(n_bins):
-        k_lo = i * dk
-        k_hi = (i + 1) * dk
-        mask = (k_mag >= k_lo) & (k_mag < k_hi)
-        if np.any(mask):
-            spectrum[i] = np.sum(field_hat[mask].real)
 
-    return k_bins, spectrum
+def _shell_grid(shape: tuple[int, int, int], dx: float) -> NDArray:
+    """Physical |k| locates shells even where a Nyquist derivative vanishes."""
+    kx, ky, kz = _wavevectors(shape, dx, derivative=False)
+    return np.sqrt(kx**2 + ky**2 + kz**2)
 
 
 def compute_magnetic_energy_spectrum(
@@ -74,142 +79,60 @@ def compute_magnetic_energy_spectrum(
     dx: float = 1.0,
     n_bins: int | None = None,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """Compute isotropic magnetic energy spectrum E_B(k).
-
-    E_B(k) = (1/2) Σ_{|k'|∈[k,k+dk)} |B̂(k')|²
-
-    Args:
-        B: Magnetic field, shape (3, Nx, Ny, Nz).
-        dx: Grid spacing.
-        n_bins: Number of wavenumber bins.
-
-    Returns:
-        k_bins: Wavenumber bin centers.
-        E_B: Magnetic energy spectrum.
-    """
-    shape = B.shape[1:]
-    N = np.prod(shape)
-
-    kx = np.fft.fftfreq(shape[0], d=dx) * 2 * np.pi
-    ky = np.fft.fftfreq(shape[1], d=dx) * 2 * np.pi
-    kz = np.fft.rfftfreq(shape[2], d=dx) * 2 * np.pi
-    kx_3d, ky_3d, kz_3d = np.meshgrid(kx, ky, kz, indexing="ij")
-    k_mag = np.sqrt(kx_3d**2 + ky_3d**2 + kz_3d**2)
-
-    Bx_hat = np.fft.rfftn(B[0]) / N
-    By_hat = np.fft.rfftn(B[1]) / N
-    Bz_hat = np.fft.rfftn(B[2]) / N
-
-    E_k = 0.5 * (np.abs(Bx_hat) ** 2 + np.abs(By_hat) ** 2 + np.abs(Bz_hat) ** 2)
-
-    return compute_shell_spectrum(E_k, k_mag, n_bins)
+    """Return bin centers and shell energy including mean and Nyquist modes."""
+    k_mag = _shell_grid(B.shape[1:], dx)
+    B_hat = np.fft.rfftn(B, axes=_SPATIAL_AXES, norm="forward")
+    energy = 0.5 * np.sum(np.abs(B_hat)**2, axis=0)
+    return compute_shell_spectrum(energy * _rfft_weights(B.shape[-1]), k_mag, n_bins)
 
 
 def compute_helical_decomposition(
     B: NDArray[np.float64],
     dx: float = 1.0,
     n_bins: int | None = None,
+    *,
+    v: NDArray[np.float64] | None = None,
 ) -> SpectralAnalysis:
-    """Compute helical decomposition of magnetic field.
+    """Split magnetic energy by handedness and evaluate the shell bound.
 
-    Decomposes B into positive and negative helicity modes:
-        B̂(k) = B̂⁺(k) + B̂⁻(k)
+    On resolved transverse modes B̂± = (B̂ ± i k̂ × B̂)/2. Split unpolarized
+    energy (longitudinal, DC and derivative-null modes) equally so that
+    E⁺ + E⁻ accounts for the full magnetic energy. For nonzero derivative
+    wavevectors H_m(k) = 2(E⁺ − E⁻)/|k| and |H_m(k)| ≤ 2 E_B(k)/|k|.
+    Modes with zero derivative contribute to neither helicity nor its bound.
 
-    where B̂±(k) = (1/2)(B̂ ± i k̂ × B̂) are the helical projections.
-
-    The magnetic helicity spectrum is:
-        H_m(k) = (E⁺(k) - E⁻(k)) / k
-
-    The realizability condition is:
-        |H_m(k)| ≤ 2k E_B(k)  ↔  |E⁺(k) - E⁻(k)| ≤ E⁺(k) + E⁻(k)
-
-    Args:
-        B: Magnetic field, shape (3, Nx, Ny, Nz).
-        dx: Grid spacing.
-        n_bins: Number of wavenumber bins.
-
-    Returns:
-        SpectralAnalysis with all computed spectra.
+    Bin by physical wavenumber. The shell ratio divides the magnitude of the
+    signed sum by the sum of modal bounds in the same shell, with zero for
+    an empty bound. Supply v to include the cross-helicity spectrum.
     """
-    shape = B.shape[1:]
-    N = np.prod(shape)
+    k_mag = _shell_grid(B.shape[1:], dx)
+    weights = _rfft_weights(B.shape[-1])
 
-    kx = np.fft.fftfreq(shape[0], d=dx) * 2 * np.pi
-    ky = np.fft.fftfreq(shape[1], d=dx) * 2 * np.pi
-    kz = np.fft.rfftfreq(shape[2], d=dx) * 2 * np.pi
-    kx_3d, ky_3d, kz_3d = np.meshgrid(kx, ky, kz, indexing="ij")
-    k_mag = np.sqrt(kx_3d**2 + ky_3d**2 + kz_3d**2)
-    k_safe = np.where(k_mag > 0, k_mag, 1.0)
+    def shells(values):
+        return compute_shell_spectrum(values * weights, k_mag, n_bins)
 
-    # Unit wavevector
-    khat_x = kx_3d / k_safe
-    khat_y = ky_3d / k_safe
-    khat_z = kz_3d / k_safe
+    energy, difference, inv_k = _helical_modes(B, dx)
+    k_bins, E_B = shells(energy)
+    _, E_plus = shells(0.5 * (energy + difference))
+    _, E_minus = shells(0.5 * (energy - difference))
+    _, H_m = shells(2.0 * difference * inv_k)
+    _, bound = shells(2.0 * energy * inv_k)
+    ratio = np.divide(np.abs(H_m), bound, out=np.zeros_like(bound), where=bound > 0)
 
-    # FFT of B
-    Bx_hat = np.fft.rfftn(B[0]) / N
-    By_hat = np.fft.rfftn(B[1]) / N
-    Bz_hat = np.fft.rfftn(B[2]) / N
-
-    # k̂ × B̂
-    cross_x = khat_y * Bz_hat - khat_z * By_hat
-    cross_y = khat_z * Bx_hat - khat_x * Bz_hat
-    cross_z = khat_x * By_hat - khat_y * Bx_hat
-
-    # Helical projections: B̂± = (1/2)(B̂ ± i k̂ × B̂)
-    Bp_x = 0.5 * (Bx_hat + 1j * cross_x)
-    Bp_y = 0.5 * (By_hat + 1j * cross_y)
-    Bp_z = 0.5 * (Bz_hat + 1j * cross_z)
-
-    Bm_x = 0.5 * (Bx_hat - 1j * cross_x)
-    Bm_y = 0.5 * (By_hat - 1j * cross_y)
-    Bm_z = 0.5 * (Bz_hat - 1j * cross_z)
-
-    # Energy in each helical mode
-    E_plus_k = 0.5 * (np.abs(Bp_x) ** 2 + np.abs(Bp_y) ** 2 + np.abs(Bp_z) ** 2)
-    E_minus_k = 0.5 * (np.abs(Bm_x) ** 2 + np.abs(Bm_y) ** 2 + np.abs(Bm_z) ** 2)
-    E_total_k = E_plus_k + E_minus_k
-
-    # Helicity spectrum: H_m(k) = (E⁺ - E⁻) / k
-    H_m_k = np.where(k_mag > 0, (E_plus_k - E_minus_k) / k_safe, 0.0)
-
-    # Realizability ratio: |H_m(k)| / (2k E_B(k)) = |E⁺ - E⁻| / (2(E⁺ + E⁻))
-    realizability_k = np.where(
-        E_total_k > 1e-30,
-        np.abs(E_plus_k - E_minus_k) / (2.0 * E_total_k),
-        0.0,
-    )
-
-    # Bin into shells
-    k_bins, E_B = compute_shell_spectrum(E_total_k, k_mag, n_bins)
-    _, E_plus = compute_shell_spectrum(E_plus_k, k_mag, n_bins)
-    _, E_minus = compute_shell_spectrum(E_minus_k, k_mag, n_bins)
-    _, H_m_spectrum = compute_shell_spectrum(H_m_k, k_mag, n_bins)
-    _, realizability = compute_shell_spectrum(realizability_k, k_mag, n_bins)
-
-    # Normalize realizability by bin count
-    _, bin_count = compute_shell_spectrum(np.ones_like(k_mag), k_mag, n_bins)
-    bin_count = np.where(bin_count > 0, bin_count, 1.0)
-    realizability = realizability / bin_count
-
-    # Helicity density power spectrum
-    from .helicity import compute_vector_potential, compute_helicity_density
-
-    A = compute_vector_potential(B, dx)
-    h = compute_helicity_density(A, B)
-    h_hat = np.fft.rfftn(h) / N
-    P_h_k = np.abs(h_hat) ** 2
-    _, P_h = compute_shell_spectrum(P_h_k, k_mag, n_bins)
-
+    h = compute_helicity_density(compute_vector_potential(B, dx), B)
+    _, P_h = shells(np.abs(np.fft.rfftn(h, norm="forward"))**2)
+    H_c = np.zeros_like(k_bins)
+    if v is not None:
+        _, H_c = compute_cross_helicity_spectrum(v, B, dx, n_bins)
     return SpectralAnalysis(
         k_bins=k_bins,
         E_B=E_B,
         E_plus=E_plus,
         E_minus=E_minus,
-        H_m_spectrum=H_m_spectrum,
-        H_c_spectrum=np.zeros_like(k_bins),  # populated if v provided
+        H_m_spectrum=H_m,
+        H_c_spectrum=H_c,
         P_h=P_h,
-        realizability_ratio=realizability,
+        realizability_ratio=ratio,
     )
 
 
@@ -219,45 +142,14 @@ def compute_cross_helicity_spectrum(
     dx: float = 1.0,
     n_bins: int | None = None,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """Compute cross-helicity spectrum H_c(k) = Re(v̂* · B̂).
-
-    Measures scale-dependent alignment between velocity and magnetic field.
-    Non-zero H_c indicates Alfvénic correlation.
-
-    Args:
-        v: Velocity field, shape (3, Nx, Ny, Nz).
-        B: Magnetic field, shape (3, Nx, Ny, Nz).
-        dx: Grid spacing.
-        n_bins: Number of wavenumber bins.
-
-    Returns:
-        k_bins: Wavenumber bin centers.
-        H_c: Cross-helicity spectrum.
-    """
-    shape = B.shape[1:]
-    N = np.prod(shape)
-
-    kx = np.fft.fftfreq(shape[0], d=dx) * 2 * np.pi
-    ky = np.fft.fftfreq(shape[1], d=dx) * 2 * np.pi
-    kz = np.fft.rfftfreq(shape[2], d=dx) * 2 * np.pi
-    kx_3d, ky_3d, kz_3d = np.meshgrid(kx, ky, kz, indexing="ij")
-    k_mag = np.sqrt(kx_3d**2 + ky_3d**2 + kz_3d**2)
-
-    vx_hat = np.fft.rfftn(v[0]) / N
-    vy_hat = np.fft.rfftn(v[1]) / N
-    vz_hat = np.fft.rfftn(v[2]) / N
-
-    Bx_hat = np.fft.rfftn(B[0]) / N
-    By_hat = np.fft.rfftn(B[1]) / N
-    Bz_hat = np.fft.rfftn(B[2]) / N
-
-    H_c_k = np.real(
-        np.conj(vx_hat) * Bx_hat
-        + np.conj(vy_hat) * By_hat
-        + np.conj(vz_hat) * Bz_hat
-    )
-
-    return compute_shell_spectrum(H_c_k, k_mag, n_bins)
+    """Return shell sums of Re(v̂* · B̂), including both Fourier partners."""
+    if v.shape != B.shape:
+        raise ValueError("Velocity and magnetic field shapes must match")
+    k_mag = _shell_grid(B.shape[1:], dx)
+    v_hat = np.fft.rfftn(v, axes=_SPATIAL_AXES, norm="forward")
+    B_hat = np.fft.rfftn(B, axes=_SPATIAL_AXES, norm="forward")
+    H_c = np.sum(v_hat.conj() * B_hat, axis=0).real
+    return compute_shell_spectrum(H_c * _rfft_weights(B.shape[-1]), k_mag, n_bins)
 
 
 def detect_inverse_cascade(

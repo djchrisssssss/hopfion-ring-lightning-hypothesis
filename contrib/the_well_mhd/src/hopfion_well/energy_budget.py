@@ -236,14 +236,15 @@ def hopfion_energy_budget_physical(
     R_major_m: float = 0.1,
     R_minor_m: float = 0.05,
     T_core_K: float = 4200.0,
-    v_rotation_ms: float = 1000.0,
+    v_rotation_ms: float = 30.0,
     gamma: float = 5.0 / 3.0,
 ) -> dict[str, float]:
     """Compute idealized Hopfion energy budget in physical SI units.
 
     Estimates E_magnetic, E_kinetic, E_thermal for a torus with
-    given parameters, to compare with observed ball lightning energy
-    of 8-80 kJ.
+    prescribed inputs. This illustrative torus uses a peak field, unlike
+    the spherical rms-field case in section 8A.2. Thermal energy here
+    is ideal-gas internal energy, not excess enthalpy.
 
     Args:
         B_peak_mT: Peak magnetic field in millitesla.
@@ -256,11 +257,13 @@ def hopfion_energy_budget_physical(
     Returns:
         Dictionary with E_magnetic, E_kinetic, E_thermal, E_total in Joules.
     """
+    if not (R_major_m >= R_minor_m > 0 and T_core_K > 0 and gamma > 1):
+        raise ValueError("require R >= a > 0, T > 0, gamma > 1")
     B_peak = B_peak_mT * 1e-3  # Convert to Tesla
     V_torus = 2 * np.pi**2 * R_major_m * R_minor_m**2  # Torus volume
 
     # Magnetic energy: E_B = <B²>/(2μ₀) * V
-    # For force-free field, <B²> ~ B_peak² / 2 (rough average over torus)
+    # Assumed profile factor <B²> / B_peak² = 1/2.
     B2_avg = B_peak**2 / 2
     E_magnetic = B2_avg / (2 * MU_0_SI) * V_torus
 

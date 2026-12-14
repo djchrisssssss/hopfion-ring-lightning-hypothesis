@@ -217,11 +217,14 @@ class TestHopfionPhysical:
         expected = result["E_magnetic_J"] + result["E_kinetic_J"] + result["E_thermal_J"]
         assert result["E_total_J"] == pytest.approx(expected, rel=1e-10)
 
-    def test_ball_lightning_range(self):
-        """Default params should give energy in plausible ball lightning range (1-100 kJ)."""
-        result = hopfion_energy_budget_physical()
-        # Ball lightning observed energy: 8-80 kJ (wide range)
-        assert 0.01 < result["E_total_kJ"] < 1000
+    def test_torus_energy_scaling(self):
+        ref = hopfion_energy_budget_physical()
+        doubled = hopfion_energy_budget_physical(B_peak_mT=100, v_rotation_ms=60)
+        for component in ("E_magnetic_J", "E_kinetic_J"):
+            assert doubled[component] == pytest.approx(4 * ref[component])
+        assert doubled["E_thermal_J"] == ref["E_thermal_J"]
+        with pytest.raises(ValueError):
+            hopfion_energy_budget_physical(R_minor_m=.2)
 
     def test_torus_volume(self):
         """Torus volume V = 2π² R r²."""

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hopfion-turb"
-version = "0.1.0"
-description = "Hopfion stability analysis in turbulent environments using The Well datasets"
+version = "0.2.0"
+description = "Vortex and cooling diagnostics using The Well datasets"
 readme = "README.md"
 license = "BSD-3-Clause"
 requires-python = ">=3.10"

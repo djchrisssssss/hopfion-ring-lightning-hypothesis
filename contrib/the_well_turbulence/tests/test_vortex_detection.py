@@ -6,10 +6,24 @@ import pytest
 from hopfion_turb.vortex_detection import (
     compute_velocity_gradient,
     compute_q_criterion,
+    extract_velocity_from_well,
     detect_vortex_cores,
     extract_vortex_properties,
     compute_vortex_census,
 )
+
+
+@pytest.mark.parametrize("dim", [2, 3])
+def test_velocity_from_packed_window(dim):
+    axes = "xyz"[:dim]
+    names = ["density", "pressure"] + [f"velocity_{a}" for a in reversed(axes)]
+    fields = np.broadcast_to(np.arange(len(names)), (1,) + (5,) * dim + (len(names),))
+    v = extract_velocity_from_well({"input_fields": fields}, names)
+    assert v.shape == (dim,) + (5,) * dim
+    for i, axis in enumerate(axes):
+        assert np.all(v[i] == names.index(f"velocity_{axis}"))
+    with pytest.raises(ValueError):
+        extract_velocity_from_well({"input_fields": fields}, ["density"] * len(names))
 
 
 class TestVelocityGradient:

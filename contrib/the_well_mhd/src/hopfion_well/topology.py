@@ -1,37 +1,35 @@
-"""Topological structure detection and classification in MHD fields.
+"""Geometry of thresholded helicity density in a fixed gauge.
 
-Identifies localized regions with non-trivial Hopf topology by:
-1. Thresholding the helicity density field h(x) = A · B
-2. Connected-component labeling
-3. Tracking structures across timesteps
-4. Classifying geometry (ring vs blob) via inertia tensor eigenvalues
-
-References:
-    Smiet et al. (2015) PRL 115, 095001
-    Arrayás & Trueba (2017) J. Phys. A 50, 025203
+Local integrals and excursion sets depend on the gauge. The morphology
+describes a connected voxel mask only. It cannot establish field-line
+linkage. Labeling and tracking do not join opposite box faces.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-
 from collections import Counter
+from dataclasses import dataclass, field
 
 import numpy as np
 from numpy.typing import NDArray
-from skimage.measure import label, regionprops
+from scipy.ndimage import binary_fill_holes
+from skimage.measure import euler_number, label, regionprops
+
+# Empirical shape cuts for isotropic voxels, with I1 <= I2 <= I3.
+RING_MIN_I3_I2 = 1.4
+TUBE_MAX_I1_I2 = 0.35
 
 
 @dataclass
 class TopologicalStructure:
-    """A detected localized helicity structure."""
+    """A connected region of anomalous helicity density in the chosen gauge."""
 
     label_id: int
     volume: float  # in grid cells
     centroid: tuple[float, float, float]
     peak_helicity_density: float
     mean_helicity_density: float
-    local_hopf_charge: float  # Q_local = ∫_V h(x) d³x / (4π)²
+    local_helicity: float  # signed ∫_V h(x) d³x, gauge dependent
     eigenvalues: tuple[float, float, float]  # inertia tensor eigenvalues (sorted)
     morphology: str  # "ring", "blob", "tube"
     bbox: tuple[int, ...]  # bounding box
@@ -46,9 +44,17 @@ class TrackedStructure:
     death_time: int
     lifetime: int  # in timesteps
     structures: list[TopologicalStructure] = field(default_factory=list)
-    peak_hopf_charge: float = 0.0
-    mean_hopf_charge: float = 0.0
     morphology_history: list[str] = field(default_factory=list)
+
+    @property
+    def peak_abs_local_helicity(self) -> float:
+        return max((abs(s.local_helicity) for s in self.structures), default=0.0)
+
+    @property
+    def mean_local_helicity(self) -> float:
+        if not self.structures:
+            return 0.0
+        return float(np.mean([s.local_helicity for s in self.structures]))
 
 
 def detect_helicity_structures(
@@ -68,19 +74,23 @@ def detect_helicity_structures(
     Returns:
         List of detected TopologicalStructure objects.
     """
+    if helicity_density.ndim != 3 or not np.all(np.isfinite(helicity_density)):
+        raise ValueError("Expected a finite 3D helicity density")
+    if not np.isfinite(dx) or dx <= 0 or not np.isfinite(sigma_threshold) or sigma_threshold < 0:
+        raise ValueError("dx must be positive and sigma_threshold nonnegative and finite")
+
     mu = np.mean(helicity_density)
     sigma = np.std(helicity_density)
 
-    if sigma < 1e-30:
+    if sigma == 0:
         return []
 
-    # Threshold on |h| (detect both positive and negative helicity)
-    threshold = mu + sigma_threshold * sigma
-    mask_pos = helicity_density > threshold
-    mask_neg = helicity_density < (mu - sigma_threshold * sigma)
-    mask = mask_pos | mask_neg
-
-    labeled_array = label(mask, connectivity=1)
+    # Preserve the sign of excursions so touching opposite tails cannot
+    # close a spurious ring or cancel in the component integral.
+    cutoff = sigma_threshold * sigma
+    tails = (helicity_density > mu + cutoff).astype(np.int8)
+    tails[helicity_density < mu - cutoff] = -1
+    labeled_array = label(tails, connectivity=1)
     regions = regionprops(labeled_array)
 
     structures = []
@@ -94,16 +104,8 @@ def detect_helicity_structures(
         coords = region.coords  # (N, 3) array of voxel coordinates
         h_values = helicity_density[coords[:, 0], coords[:, 1], coords[:, 2]]
 
-        # Local Hopf charge
-        local_H_m = float(np.sum(h_values) * dV)
-        local_Q_H = local_H_m / (4 * np.pi) ** 2
-
-        # Inertia tensor for morphology classification
         eigenvalues = _compute_inertia_eigenvalues(coords)
-
-        # Classify morphology
-        morphology = _classify_morphology(eigenvalues)
-
+        morphology = _classify_morphology(eigenvalues, region.image)
         centroid = tuple(float(c) for c in region.centroid)
 
         structures.append(
@@ -113,15 +115,14 @@ def detect_helicity_structures(
                 centroid=centroid,
                 peak_helicity_density=float(np.max(np.abs(h_values))),
                 mean_helicity_density=float(np.mean(h_values)),
-                local_hopf_charge=local_Q_H,
+                local_helicity=float(np.sum(h_values) * dV),
                 eigenvalues=tuple(float(e) for e in eigenvalues),
                 morphology=morphology,
                 bbox=region.bbox,
             )
         )
 
-    # Sort by |Q_H| descending
-    structures.sort(key=lambda s: abs(s.local_hopf_charge), reverse=True)
+    structures.sort(key=lambda s: abs(s.local_helicity), reverse=True)
     return structures
 
 
@@ -136,73 +137,34 @@ def _compute_inertia_eigenvalues(
     Returns:
         eigenvalues: Sorted eigenvalues (ascending), shape (3,).
     """
-    if len(coords) < 4:
-        return np.array([1.0, 1.0, 1.0])
-
-    centroid = np.mean(coords, axis=0)
-    r = coords - centroid
-
-    # Inertia tensor I_ij = Σ(|r|² δ_ij - r_i r_j)
-    r2 = np.sum(r**2, axis=1)
-    I = np.zeros((3, 3))
-    for i in range(3):
-        for j in range(3):
-            if i == j:
-                I[i, j] = np.sum(r2 - r[:, i] * r[:, j])
-            else:
-                I[i, j] = -np.sum(r[:, i] * r[:, j])
-
-    eigenvalues = np.linalg.eigvalsh(I)
-    return np.sort(eigenvalues)
+    centered = coords - np.mean(coords, axis=0)
+    second_moment = centered.T @ centered
+    inertia = np.trace(second_moment) * np.eye(3) - second_moment
+    return np.linalg.eigvalsh(inertia)
 
 
 def _classify_morphology(
     eigenvalues: NDArray[np.float64],
-    ring_threshold: float = 0.3,
-    tube_threshold: float = 3.0,
+    component: NDArray[np.bool_],
 ) -> str:
-    """Classify structure morphology from inertia tensor eigenvalues.
+    """Classify a single 6-connected component on a non-wrapping grid.
 
-    Eigenvalues are sorted ascending: λ₁ ≤ λ₂ ≤ λ₃.
-
-    For an inertia tensor, the eigenvalue corresponding to a symmetry
-    axis is small when mass is concentrated near that axis (rod/tube)
-    and large when mass is spread away from it (ring/disk).
-
-    Classification:
-        - Tube/prolate: λ₁ << λ₂ ≈ λ₃ (one small, two large — rod along λ₁ axis)
-        - Ring/oblate: λ₁ ≈ λ₂ << λ₃ (two small, one large — disk in λ₁-λ₂ plane)
-        - Blob/spherical: λ₁ ≈ λ₂ ≈ λ₃ (all similar)
-
-    Args:
-        eigenvalues: Sorted eigenvalues (ascending), shape (3,).
-        ring_threshold: Normalized smallest eigenvalue threshold. If λ₁/total < this,
-            structure may be prolate (tube). Named historically; controls tube branch.
-        tube_threshold: Ratio threshold λ₃/λ₂. If this ratio exceeds the value,
-            structure is oblate (ring). Named historically; controls ring branch.
-
-    Returns:
-        Morphology string: "ring", "tube", or "blob".
+    Physical moments satisfy I3 <= I1 + I2 <= 2 I2. An oblate ratio
+    alone also selects solid disks. Require exactly one through-hole
+    and no enclosed cavity for a ring candidate. For a connected mask,
+    Euler characteristic = 1 - tunnels + cavities, using the dual
+    26-connected background. Tiny perforations can still mimic a ring.
+    The fallback "blob" includes disks and ambiguous shapes.
     """
-    e1, e2, e3 = eigenvalues
-    total = e1 + e2 + e3
-
-    if total < 1e-30:
+    i1, i2, i3 = eigenvalues
+    if i2 <= 0:
         return "blob"
-
-    # Normalized eigenvalues
-    n1, n2, n3 = e1 / total, e2 / total, e3 / total
-
-    # Tube/prolate: smallest eigenvalue << other two (which are similar)
-    # A rod along axis 1 has small I_11 and large, equal I_22 ≈ I_33
-    if n1 < ring_threshold and abs(n2 - n3) / max(n3, 1e-10) < 0.5:
+    if i1 / i2 <= TUBE_MAX_I1_I2:
         return "tube"
-
-    # Ring/oblate: largest eigenvalue >> other two (which are similar)
-    # A disk/ring in the 1-2 plane has large I_33 and smaller I_11 ≈ I_22
-    if n3 / max(n2, 1e-10) > tube_threshold:
-        return "ring"
-
+    if i3 / i2 >= RING_MIN_I3_I2 and euler_number(component, connectivity=1) == 0:
+        filled = binary_fill_holes(component, structure=np.ones((3, 3, 3), dtype=bool))
+        if np.array_equal(filled, component):
+            return "ring"
     return "blob"
 
 
@@ -211,7 +173,7 @@ def track_structures(
     overlap_threshold: float = 0.3,
     max_distance: float = 10.0,
 ) -> list[TrackedStructure]:
-    """Track topological structures across timesteps.
+    """Track connected components across timesteps.
 
     Uses centroid distance and volume ratio for matching.
 
@@ -268,22 +230,8 @@ def track_structures(
             else:
                 unmatched_structures.append(struct)
 
-        # Close unmatched active tracks
-        closed_ids = []
-        for track_id in active_tracks:
-            if track_id not in matched_track_ids:
-                track = active_tracks[track_id]
-                track.peak_hopf_charge = max(
-                    abs(s.local_hopf_charge) for s in track.structures
-                )
-                track.mean_hopf_charge = np.mean(
-                    [s.local_hopf_charge for s in track.structures]
-                )
-                tracks.append(track)
-                closed_ids.append(track_id)
-
-        for tid in closed_ids:
-            del active_tracks[tid]
+        for tid in sorted(active_tracks.keys() - matched_track_ids):
+            tracks.append(active_tracks.pop(tid))
 
         # Start new tracks for unmatched structures
         for struct in unmatched_structures:
@@ -298,17 +246,7 @@ def track_structures(
             active_tracks[next_track_id] = track
             next_track_id += 1
 
-    # Close remaining active tracks
-    for track in active_tracks.values():
-        if track.structures:
-            track.peak_hopf_charge = max(
-                abs(s.local_hopf_charge) for s in track.structures
-            )
-            track.mean_hopf_charge = np.mean(
-                [s.local_hopf_charge for s in track.structures]
-            )
-        tracks.append(track)
-
+    tracks.extend(active_tracks.values())
     # Sort by lifetime descending
     tracks.sort(key=lambda tr: tr.lifetime, reverse=True)
     return tracks
@@ -328,7 +266,7 @@ def compute_structure_statistics(
             n_rings: Number of ring-classified structures
             mean_lifetime: Mean lifetime in timesteps
             max_lifetime: Maximum lifetime
-            lifetime_Q_correlation: Pearson correlation between lifetime and |Q_H|
+            lifetime_helicity_correlation: Pearson correlation between lifetime and peak |local helicity|
             ring_fraction: Fraction of structures classified as ring
     """
     if not tracks:
@@ -337,12 +275,12 @@ def compute_structure_statistics(
             "n_rings": 0,
             "mean_lifetime": 0.0,
             "max_lifetime": 0,
-            "lifetime_Q_correlation": 0.0,
+            "lifetime_helicity_correlation": 0.0,
             "ring_fraction": 0.0,
         }
 
     lifetimes = np.array([t.lifetime for t in tracks])
-    q_values = np.array([t.peak_hopf_charge for t in tracks])
+    peaks = np.array([t.peak_abs_local_helicity for t in tracks])
 
     # Dominant morphology for each track
     morphologies = []
@@ -355,9 +293,9 @@ def compute_structure_statistics(
 
     n_rings = sum(1 for m in morphologies if m == "ring")
 
-    # Pearson correlation between lifetime and |Q_H|
-    if len(lifetimes) > 2 and np.std(lifetimes) > 0 and np.std(q_values) > 0:
-        correlation = float(np.corrcoef(lifetimes, q_values)[0, 1])
+    # Pearson correlation between lifetime and peak |local helicity|
+    if len(lifetimes) > 2 and np.std(lifetimes) > 0 and np.std(peaks) > 0:
+        correlation = float(np.corrcoef(lifetimes, peaks)[0, 1])
     else:
         correlation = 0.0
 
@@ -366,6 +304,6 @@ def compute_structure_statistics(
         "n_rings": n_rings,
         "mean_lifetime": float(np.mean(lifetimes)),
         "max_lifetime": int(np.max(lifetimes)),
-        "lifetime_Q_correlation": correlation,
+        "lifetime_helicity_correlation": correlation,
         "ring_fraction": n_rings / len(tracks),
     }

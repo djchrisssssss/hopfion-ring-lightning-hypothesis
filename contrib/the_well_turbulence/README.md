@@ -1,42 +1,50 @@
-# Hopfion Stability in Turbulent Environments
+# Vortex diagnostics in The Well turbulence snapshots
 
-Vortex detection, structure tracking, and cooling-stability analysis for
-[The Well](https://github.com/PolymathicAI/the_well) turbulence datasets
-in the context of the [Hopfion Ring Lightning Hypothesis](../../README.md).
+These exploratory tools support [Problem 1](../../plan/CONTRIBUTION-02-TURBULENCE-en.md).
+The tests use synthetic data. The repository supplies no measured cooling
+optimum or atmospheric lifetime constraint.
 
-## Quick Start
+## Quick start
+
+Run from this directory.
 
 ```bash
-# Install dependencies
-pip install the_well torch numpy scipy scikit-image matplotlib plotly h5py
-
-# Run tests
-PYTHONPATH=src python -m pytest tests/ -v
-
-# Run vortex detection on 2D radiative layer (streaming from HuggingFace)
-python scripts/run_vortex_detection.py --dataset turbulent_radiative_layer_2D --split train --max-trajectories 10
+python -m pip install -e '.[dev]'
+python -m pytest -W error
+python scripts/run_vortex_detection.py --dataset turbulent_radiative_layer_2D --split train --max-snapshots 10
 ```
 
-## Modules
+The CLI reads one unnormalized frame per [WellDataset window](https://polymathic-ai.org/the_well/tutorials/dataset/)
+in dataset order. Consecutive frames can belong to one trajectory. It
+selects velocity by channel name, computes gradients with `dx=1` and uses
+periodic differencing only when all reported boundaries are periodic.
+For mixed boundaries it uses one-sided differences at all edges, so
+interpret near-edge values with care. The Q criterion compares rotation
+and strain. The catalog's circulation proxy sums vorticity magnitude
+times cell area and lacks orientation or a defined integration surface in 3D.
 
-| Module | Description |
-|--------|-------------|
-| `vortex_detection.py` | Q-criterion, enstrophy, lambda-2, vortex core detection |
-| `structure_tracking.py` | Lagrangian tracking, survival functions, lifetime statistics |
-| `cooling_analysis.py` | Mixing layer width, critical cooling time, phase diagrams |
-| `boundary_layer.py` | Two-zone model, effective insulation, entrainment rates |
+Use `--base-path` for local files. The CLI defaults to Hugging Face and
+accepts flags only. The YAML is a reference for possible analyses.
+`--max-snapshots` replaces `--max-trajectories`, which remains an alias.
+HDF5 groups are named `snapshot_NNNN`. JSON reports counts per snapshot,
+the channel order and failed indices. A partial scan exits unsuccessfully.
 
-## Datasets Used
+## Separate analyses
 
-- **turbulence_gravity_cooling**: 2,700 trajectories, 27 parameter sets (~829 GB)
-- **turbulent_radiative_layer_2D**: 90 trajectories, 9 cooling times (~6.9 GB)
-- **turbulent_radiative_layer_3D**: 90 trajectories, 9 cooling times (~745 GB)
+- `structure_tracking.py` matches cores by centroid distance and volume.
+  Supply consecutive frames from one trajectory at a time. The empirical
+  survival curve treats recorded track lengths as complete.
+- `cooling_analysis.py` fits lifetime versus log cooling time. Empty bins
+  have zero counts and NaN summary values. Missing observations are
+  excluded. A monotone response, tied maxima or an unsupported fit returns
+  the best sampled time with infinite uncertainty. No data gives NaN time.
+  A fitted peak needs at least four distinct bins for a finite standard
+  error, which assumes independent, equal-variance bin means.
+- `boundary_layer.py` and the atmospheric mapping helper use illustrative
+  physical assumptions. They require independent calibration.
 
-## Hypothesis Connection
-
-This work addresses **Problem 1** (Resistive Decay Timescale, Approaches C and D)
-by providing data-driven turbulence survival constraints and two-zone model parameters.
-See [CONTRIBUTION-02-TURBULENCE-en.md](../../plan/CONTRIBUTION-02-TURBULENCE-en.md).
+The CLI and notebook count candidates in snapshots. They do not perform
+these lifetime, cooling or boundary-layer analyses.
 
 ## License
 
