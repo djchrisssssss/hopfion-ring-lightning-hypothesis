@@ -1,5 +1,7 @@
 # Contribution Plan 01 — Hopfion Topology Detection via The Well MHD Datasets
 
+> **Historical document · superseded by v0.9.** This is a record of earlier proposals. Disregard outdated thresholds, Hopf charge conversions, channel indices and predicted lifetimes. See the [current manuscript](../markdown/en/hypothesis-en.md) and [verification report](../markdown/en/VERIFICATION-REPORT.md).
+
 **Version**: v1.0
 **Date**: 2026-04-05
 **Author**: Claude Opus 4.6 (Anthropic) via Claude Code

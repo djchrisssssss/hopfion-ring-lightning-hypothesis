@@ -1,11 +1,11 @@
-"""Order-of-magnitude self-consistency checks for the Hopfion (Ring) Lightning Hypothesis (v0.8, Ch. 6A and 8A).
+"""Order-of-magnitude self-consistency checks for the Hopfion (Ring) Lightning Hypothesis (v0.9, sections 6A and 8A).
 
 Standard library only. Run: python3 analysis/self_consistency.py
 
 All inputs are stated explicitly. The weakly ionized conductivity estimates (3,000-6,000 K) are
 order-of-magnitude only: Saha equilibrium for NO (assumed 3 % of molecules) plus 1 ppm sodium, with
 electron-neutral collisions (cross-section 1e-19 m^2). The 1e4 K and 2e4 K conductivities are round
-values for equilibrium air at 1 atm from tabulated transport data.
+values for equilibrium air at 1 atm suggested by the scale of tabulated transport data.
 """
 import math
 
@@ -40,7 +40,7 @@ def main():
     for b in (0.01, 0.05, 0.10):
         u = b**2 / (2 * MU0)
         print(f"B = {b * 1e3:5.0f} mT: magnetic energy = {u * V_BALL:7.2f} J, magnetic pressure = {u / P_ATM:.1e} atm, beta(total) = {P_ATM / u:7.0f}")
-    for e_tot in (8e3, 80e3):
+    for e_tot in (6e3, 7e3):
         b = math.sqrt(2 * MU0 * e_tot / V_BALL)
         print(f"field needed to store {e_tot / 1e3:.0f} kJ magnetically: {b:.2f} T (magnetic pressure {b**2 / 2 / MU0 / P_ATM:.0f} atm)")
     sensible = mass * 1250.0 * (T_CORE - 293.0)
@@ -52,7 +52,7 @@ def main():
     v_rise = math.sqrt(8 / 3 * 9.81 * R_BALL * (rho_out - rho_in) / (rho_out * cd))
     print(f"terminal rise speed of a pressure-balanced {T_CORE:.0f} K body (Cd = {cd}): {v_rise:.1f} m/s")
 
-    header("8A.3 Rotation vs field")
+    header("8A.3 Rotation vs field (500-2000 m/s are withdrawn v0.7 examples)")
     c_ambient = math.sqrt(1.4 * R_GAS * 293.0 / M_AIR)
     print(f"sound speed in ambient air = {c_ambient:.0f} m/s")
     for b in (0.01, 0.05, 0.10):
@@ -78,14 +78,14 @@ def main():
         n = P_ATM / (KB * t)
         ne = saha_ne(t, 0.03 * n, 9.26) + saha_ne(t, 1e-6 * n, 5.14)
         rows.append((f"{t:.0f} K (estimate, x_e = {ne / n:.0e})", sigma_weak(ne, n, t)))
-    rows += [("1e4 K (tabulated equilibrium air)", 3e3), ("2e4 K (tabulated equilibrium air)", 1e4)]
+    rows += [("1e4 K (rounded scenario)", 3e3), ("2e4 K (rounded scenario)", 1e4)]
     for label, sigma in rows:
         eta = 1 / (MU0 * sigma)
         print(f"{label:38s}: sigma ~ {sigma:8.2g} S/m, eta_m ~ {eta:8.2g} m^2/s, tau_eta(L = {L_SCALE} m) ~ {L_SCALE**2 / eta:.1e} s")
     sigma_needed = 5.0 / (MU0 * L_SCALE**2)
     print(f"conductivity needed for tau_eta = 5 s at L = {L_SCALE} m (crude): {sigma_needed:.1e} S/m ({sigma_needed / 5.96e7:.0f} x copper)")
     # lowest free-decay mode of a conducting sphere: field e-folds in mu0 sigma a^2/(ka)^2, energy/helicity in half that
-    for ka, label in ((math.pi, "dipole mode, ka = pi"), (4.493, "force-free mode, ka = 4.49")):
+    for ka, label in ((math.pi, "dipole mode, ka = pi"), (4.493, "toroidal mode example, ka = 4.49")):
         sigma_mode = 5.0 * 2 * ka**2 / (MU0 * R_BALL**2)
         t_copper = MU0 * 5.96e7 * R_BALL**2 / ka**2 / 2
         print(f"{label}: sigma for 5 s energy e-fold = {sigma_mode:.1e} S/m ({sigma_mode / 5.96e7:.0f} x copper); "
@@ -98,7 +98,7 @@ def main():
         for eta in (80.0, 1e5):
             print(f"Rm (v = {v:.0f} m/s, L = {L_SCALE} m, eta_m = {eta:.0e} m^2/s) = {v * L_SCALE / eta:.1e}")
 
-    header("8A.5 Power to sustain 10 mT against Ohmic loss (lowest decay modes)")
+    header("8A.3 Power to sustain 10 mT against Ohmic loss (lowest decay modes)")
     w10 = 0.01**2 / (2 * MU0) * V_BALL
     for label, sigma in (("4200 K", rows[1][1]), ("2e4 K", 1e4)):
         times = [MU0 * sigma * R_BALL**2 / ka**2 / 2 for ka in (math.pi, 4.493)]
@@ -106,16 +106,16 @@ def main():
 
     header("6A Helicity injection")
     phi = 0.05 * math.pi * R_BALL**2
-    print(f"flux of a 50 mT, R = {R_BALL} m body: {phi:.2e} Wb -> required helicity ~ Phi^2 = {phi**2:.1e} Wb^2")
+    print(f"flux of a 50 mT, R = {R_BALL} m body: {phi:.2e} Wb -> illustrative helicity ~ Phi^2 = {phi**2:.1e} Wb^2")
     b_geo, r_tube, current, length, ln_ratio = 50e-6, 0.15, 3e4, 0.3, math.log(10)
     phi_ax = b_geo * math.pi * r_tube**2
     phi_az = MU0 * current / (2 * math.pi) * length * ln_ratio
     h_geo = 2 * phi_ax * phi_az
-    print(f"geomagnetic mutual helicity ~ 2 Phi_ax Phi_az = 2 x {phi_ax:.1e} x {phi_az:.1e} = {h_geo:.1e} Wb^2 ({phi**2 / h_geo:.0f} x too small)")
+    print(f"geomagnetic mutual helicity ~ 2 Phi_ax Phi_az = 2 x {phi_ax:.1e} x {phi_az:.1e} = {h_geo:.1e} Wb^2 ({phi**2 / h_geo:.0f} x below example scale)")
 
     header("Ch. 10 Observables")
     for b in (0.01, 0.10):
-        print(f"Zeeman splitting (g = 1, 600 nm) at {b * 1e3:.0f} mT: {4.67e-13 * 6000**2 * b * 1e4 * 0.1:.1e} nm")
+        print(f"Zeeman component shift (g = 1, 600 nm) at {b * 1e3:.0f} mT: {4.67e-13 * 6000**2 * b * 1e4 * 0.1:.1e} nm")
     for v in (30.0, 300.0):
         print(f"Doppler shift at 600 nm for {v:.0f} m/s: {600 * v / 2.998e8:.1e} nm")
     for r in (0.5, 1.0, 2.0):

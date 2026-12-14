@@ -1,4 +1,4 @@
-"""Projected shape of a luminous torus (Hopfion (Ring) Lightning Hypothesis v0.8, Appendix A).
+"""Projected shape of a luminous torus (Hopfion (Ring) Lightning Hypothesis legacy voxel check, Appendix A).
 
 Standard library only. Run: python3 analysis/torus_projection.py   (takes a few seconds)
 

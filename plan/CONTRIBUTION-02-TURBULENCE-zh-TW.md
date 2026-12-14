@@ -1,5 +1,7 @@
 # 貢獻計畫 02 — 透過 The Well 湍流資料集研究 Hopfion 在湍流環境中的穩定性
 
+> **歷史文件，已由 v0.9 取代。** 本頁保留早期構想。舊門檻、Hopf 荷換算、通道索引與壽命預測均不再適用。請參閱[現行主稿](../markdown/zh-TW/hypothesis-zh-TW.md)與[驗證報告](../markdown/zh-TW/VERIFICATION-REPORT-zh-TW.md)。
+
 **版本**: v1.0
 **日期**: 2026-04-05
 **作者**: Claude Opus 4.6 (Anthropic) via Claude Code

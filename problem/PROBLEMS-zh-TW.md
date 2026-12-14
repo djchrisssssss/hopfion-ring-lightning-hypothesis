@@ -1,5 +1,7 @@
 # 批判性分析 — 霍普離子環閃電假說
 
+> **歷史文件，已由 v0.9 取代。** 本頁保留早期構想。舊門檻、Hopf 荷換算、通道索引與壽命預測均不再適用。請參閱[現行主稿](../markdown/zh-TW/hypothesis-zh-TW.md)與[驗證報告](../markdown/zh-TW/VERIFICATION-REPORT-zh-TW.md)。
+
 **版本**：v0.7 審查
 **日期**：2026-03-12
 **審查者**：Claude Opus 4（Anthropic）透過 Claude Code

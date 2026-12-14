@@ -25,3 +25,11 @@
 # Environment
 .env
 .env.*
+
+# Local analysis and typesetting products
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+output/tex/

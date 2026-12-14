@@ -1,92 +1,50 @@
-**[繁體中文版](./README-zh-TW.md)**
+[繁體中文](README-zh-TW.md) · **v0.9** · 2026-12-15 · Research draft
 
-# Hopfion (Ring) Lightning Hypothesis
+# Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests
 
-**霍普離子環閃電假說**
+**Kris Lai** · Scallop Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [kriss@scallop.io](mailto:kriss@scallop.io)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17510337.svg)](https://doi.org/10.5281/zenodo.17510337)
+Could some instances of ball lightning begin as a vortex ring with linked magnetic flux? Our Hopfion hypothesis predicts that the order in which magnetic linkage, circulation and light appear can distinguish a transient magnetic core from a purely fluid vortex.
 
-A theoretical hypothesis proposing that so-called "Ball Lightning" is a **Hopfion (Ring) Lightning** — a compact toroidal plasma structure whose magnetic field lines are linked (nonzero magnetic helicity), contained by the surrounding atmosphere's pressure. The observed round appearance is proposed to come from a thick luminous torus seen through its own glow.
+**[Read the paper](markdown/en/hypothesis-en.md) · [PDF](output/pdf/hypothesis-en.pdf) · [Verification and migration](markdown/en/VERIFICATION-REPORT.md)**
 
-> **v0.8 (2026-11-07) is a correction release.** A physics re-audit found that topology alone cannot explain multi-second lifetimes: at v0.7's reference temperature of ~4,200 K (not a measured value), air plasma's resistive decay time for a 10 cm structure is ~10⁻⁷ s, and a 5 s lifetime would need a conductivity above that of copper. This is now stated as the hypothesis's central open problem, alongside corrected formulas and self-consistent predictions. See [What Changed in v0.8](./markdown/en/hypothesis-en.md#what-changed-in-v08).
+**Main constraint.** At 4,200 K, 7.2 S/m and 0.10 m, free diffusion takes about 90.5 ns. Even at 100 mT an ideal Alfvén crossing takes 325 µs. The field is unlikely to organize by free global relaxation in this state. An earlier driven phase remains untested. These are model inputs and derived scales. Atmospheric Hopfions have yet to be established.
 
-> This is a living document. Contributions, critiques, and falsification attempts are welcome.
+![R/a = 0.5, 1, 2 · i = 0°, 45°, 90°](assets/projection.png)
 
-![Hopfion Ring Lightning](./assets/cover.png)
+**Synthetic images.** A uniform emitting volume viewed under Gaussian blur. White lines mark half of the peak intensity of each image. A ring can look filled. Its outline alone cannot establish magnetic linkage. See Appendix A.
 
----
+## What would distinguish the models?
 
-## Author
+| Model | Question to test |
+|---|---|
+| A · Fluid vortex | Can matched buoyancy and shear produce the same flow without linked flux? |
+| B · Transient Hopfion candidate | Does linkage precede or accompany circulation, then fade before the light? |
+| C · Driven Hopfion candidate | Does a linked field persist with the light, and can a measured source supply its losses? |
 
-**Kris Lai**
-- Email: kriss@scallop.io
-- ORCID: [0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826)
-- Affiliation: [Scallop Labs](https://www.scallop.io/)
+Model B is our primary question. [Zhao et al. (2024)](https://doi.org/10.1109/TPS.2024.3382930) observed a laboratory vortex develop from a luminous sphere. Their flow measurement is a useful comparator. A field reconstruction is still needed to test linkage.
 
----
+## Reproduce the calculations
 
-## Documents
+Use Python 3.12 from the repository root. The verification suite requires no simulation downloads.
 
-| Document | Language | Description |
-|----------|----------|-------------|
-| [`hypothesis-en.md`](./markdown/en/hypothesis-en.md) | English | Full hypothesis framework in Markdown |
-| [`hypothesis-zh-TW.md`](./markdown/zh-TW/hypothesis-zh-TW.md) | 繁體中文 | Full hypothesis framework in Traditional Chinese |
-| [`VERIFICATION-REPORT.md`](./markdown/en/VERIFICATION-REPORT.md) | English | Scientific verification report |
-| [`VERIFICATION-REPORT-zh-TW.md`](./markdown/zh-TW/VERIFICATION-REPORT-zh-TW.md) | 繁體中文 | Scientific verification report (Chinese) |
-
----
-
-## Verification Summary
-
-> **v0.8 note:** the v0.7 verification below checked references and textbook forms, but it passed several physics errors — a dimensionally wrong lifetime formula, a helicity/Hopf-charge normalization that does not apply to physical fields, a rotation prediction inconsistent with the predicted field, and the claim that topology alone confers stability. These are corrected in v0.8; the re-audit is in §0 of the [Verification Report](./markdown/en/VERIFICATION-REPORT.md), and the numerical checks are reproducible with the scripts in [`analysis/`](./analysis/).
-
-The v0.7 verification (2026-03-12) reported:
-
-| Category | Verified | Method |
-|----------|----------|--------|
-| Physics equations (MHD) | 3/3 | Textbook cross-reference |
-| Topological claims | 5/5 | Peer-reviewed literature |
-| Observational claims | 6/6 | Ball lightning survey data |
-| Formation mechanism claims | 4/4 | Atmospheric physics literature |
-| Hopfion experimental analogs | 4/4 | Condensed matter / optics literature |
-| DOI references | 30/30 | CrossRef REST API |
-| **Total verified claims** | **52** | |
-
-> Full methodology, per-claim tables, and complete DOI audit results are documented in the [Verification Report](./markdown/en/VERIFICATION-REPORT.md).
-
----
-
-## Structure Overview
-
-- **Chapter 0 — Preface** — From lightning to a ring-shaped energy body
-- **Chapter 1 — Redefining Ball Lightning** — The misread appearance, bubble ring analogy, core claim
-- **Chapter 2 — Hopfion (Ring) Structure** — Helicity vs Hopf invariant; stability ingredients (atmospheric confinement)
-- **Chapter 3 — Abstract** — Core hypothesis statement and topological invariant
-- **Chapter 4 — Governing Equations** — MHD formulation for Hopfion (Ring) Lightning
-- **Chapter 5 — Topological Features** — Self-closed ring loops, Hopf linking, toroidal core
-- **Chapter 6 — Formation Mechanisms** — Lightning-triggered and spontaneous topological generation
-- **Chapter 6A — Helicity Injection** *(v0.8)* — Where the helicity comes from; geomagnetic route quantified
-- **Chapter 7 — Environmental Conditions** — Formation factor weights and thresholds (qualitative)
-- **Chapter 8 — Lifetime** — Corrected lifetime formula τ ≈ E / P_loss
-- **Chapter 8A — Quantitative Self-Consistency Checks** *(v0.8)* — Resistive decay, energy budget, rotation, spheromak comparison, status
-- **Chapter 9 — Observational Correspondence** — Matching reported phenomena to the ring model, with open items marked
-- **Chapter 10 — Falsifiable Predictions** — Self-consistent experimental signatures
-- **Chapter 11 — Conclusion** — Scientific positioning and the open lifetime problem
-- **Appendix A — Torus Projection Geometry** *(v0.8)* — When does a luminous torus look round?
-
----
-
-## Key Equation
-
-The core topological quantity (magnetic helicity, a flux-weighted count of how field lines link):
-
-```
-H_m = ∫ (A · B) d³r ≠ 0
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-check.txt
+python scripts/verify.py
+python analysis/benchmarks.py
+python analysis/optics.py
+python analysis/figures.py
 ```
 
-When H_m ≠ 0 and the field is frozen into the plasma, magnetic field lines form linked configurations that cannot be undone without reconnection. That condition requires a large magnetic Reynolds number; whether atmospheric plasma can meet it for seconds is the open problem examined in Ch. 8A. (v0.7 wrote this as "Q_H", the integer Hopf charge; the two are not interchangeable for a physical magnetic field — see Ch. 2.2.)
+The [PDF and editable LaTeX build](latex/README.md) needs Tectonic and a Traditional Chinese font. The [MHD](contrib/the_well_mhd/) and [turbulence](contrib/the_well_turbulence/) packages are exploratory. Old scan outputs need regeneration after the v0.9 schema and field-selection changes.
 
----
+## Versions and citation
+
+- **v0.9** — cite the Git revision with [CITATION.cff](CITATION.cff). This draft has no newly assigned DOI. Corrections and attempts to falsify the hypothesis are welcome.
+- **v0.8** — [physics corrections and the historical v0.7 checklist](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/en/VERIFICATION-REPORT.md). The earlier 52 checks missed errors in dimensions, normalization and dynamics.
+- **v0.7** — [archived edition only](https://doi.org/10.5281/zenodo.17510337)
 
 ## Co-Created With
 
@@ -99,6 +57,7 @@ This hypothesis was co-created with the assistance of AI models and tools:
 - [Claude Opus 5.5](https://anthropic.com/) (Anthropic) — v0.8 Physics Re-audit, Corrections & Quantitative Checks
 
 **Tools:**
+- [OpenAI Codex](https://openai.com/codex/) — v0.9 manuscript revision, numerical checks, software corrections and typesetting
 - [OpenClaw](https://github.com/openclaw/openclaw) — AI gateway & agent runtime
 - [Claude Code](https://claude.ai/claude-code) — Anthropic's agentic coding tool
 
@@ -109,3 +68,5 @@ This hypothesis was co-created with the assistance of AI models and tools:
 This work is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 You are free to share and adapt this work, provided appropriate credit is given.
+
+The two optional packages in [contrib/](contrib/) specify BSD-3-Clause in their own metadata.
