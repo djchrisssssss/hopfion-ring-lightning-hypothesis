@@ -54,3 +54,14 @@ def test_orientation_and_resolution(r, q90, q45, center, fraction):
     value = fine.fraction()
     assert value == pytest.approx(fraction, abs=.0005)
     assert abs(value - coarse.fraction()) < .001
+
+
+def test_reynolds_examples_use_manuscript_conductivities(capsys):
+    import self_consistency
+
+    self_consistency.main()
+    report = capsys.readouterr().out
+    for temperature in (4200, 20000):
+        sigma = CONDUCTIVITY[temperature]
+        rm = 300 * diffusion_time(sigma) / .1
+        assert f"Rm (v = 300 m/s, L = 0.1 m, sigma = {sigma:g} S/m) = {rm:.2e}" in report

@@ -214,3 +214,16 @@ class TestAtmosphericMapping:
         assert r2["t_cool_critical_physical_s"] == pytest.approx(
             2.0 * r1["t_cool_critical_physical_s"]
         )
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), 0.0, -1.0])
+def test_invalid_cooling_times_cannot_exclude_a_scenario(value):
+    with pytest.raises(ValueError, match="t_cool_critical"):
+        map_to_atmospheric_conditions(value)
+    with pytest.raises(ValueError, match="dataset_time_unit"):
+        map_to_atmospheric_conditions(1.0, dataset_time_unit=value)
+
+
+def test_mapping_preserves_small_positive_times():
+    result = map_to_atmospheric_conditions(1e-12)
+    assert result["ratio_atm_to_critical"] == pytest.approx(3e12)

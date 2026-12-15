@@ -60,7 +60,7 @@ def main():
     for v in (500.0, 1000.0, 2000.0):
         p_cf = rho_in * v**2
         print(f"v = {v:6.0f} m/s: rho v^2 = {p_cf / P_ATM:.2f} atm = {p_cf / (0.1**2 / 2 / MU0):.0f} x magnetic pressure at 100 mT; "
-              f"B for balance = {math.sqrt(2 * MU0 * p_cf):.2f} T; KE = {0.5 * mass * v**2:.0f} J")
+              f"B for magnetic-pressure balance = {math.sqrt(2 * MU0 * p_cf):.2f} T; KE = {0.5 * mass * v**2:.0f} J")
     print(f"rim speed implied by v0.7's L = 1e-3 kg m^2/s at R = 0.1 m: {1e-3 / (mass * 0.1):.0f} m/s")
 
     header("8A.1 Resistive decay")
@@ -95,8 +95,9 @@ def main():
         eta_res = 5.2e-5 * 10 / t_ev**1.5  # Spitzer, ln(Lambda) = 10
         print(f"Spitzer, T = {t:.0e} K: eta_m = {eta_res / MU0:.1f} m^2/s, tau_eta = {L_SCALE**2 / (eta_res / MU0):.1e} s")
     for v in (1.0, 300.0):
-        for eta in (80.0, 1e5):
-            print(f"Rm (v = {v:.0f} m/s, L = {L_SCALE} m, eta_m = {eta:.0e} m^2/s) = {v * L_SCALE / eta:.1e}")
+        for sigma in (7.2, 1e4):  # comparison inputs from section 8A.1
+            eta = 1 / (MU0 * sigma)
+            print(f"Rm (v = {v:.0f} m/s, L = {L_SCALE} m, sigma = {sigma:g} S/m) = {v * L_SCALE / eta:.2e}")
 
     header("8A.3 Power to sustain 10 mT against Ohmic loss (lowest decay modes)")
     w10 = 0.01**2 / (2 * MU0) * V_BALL

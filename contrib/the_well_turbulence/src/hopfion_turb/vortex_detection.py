@@ -183,7 +183,7 @@ def detect_vortex_cores(
     sigma_threshold: float = 2.0,
     min_volume: int = 4,
 ) -> tuple[NDArray[np.int32], int]:
-    """Detect vortex cores from Q-criterion field.
+    """Detect connected regions above both zero and a statistical Q cutoff.
 
     Args:
         Q: Q-criterion field, shape (N1, N2, ...).
@@ -194,6 +194,10 @@ def detect_vortex_cores(
         labeled: Labeled array with vortex core IDs.
         n_cores: Number of detected cores.
     """
+    if not np.isfinite(sigma_threshold) or sigma_threshold < 0:
+        raise ValueError("sigma_threshold must be finite and nonnegative")
+    if not np.isfinite(Q).all():
+        raise ValueError("Expected a finite Q field")
     mu = np.mean(Q)
     sigma = np.std(Q)
 
@@ -201,7 +205,8 @@ def detect_vortex_cores(
         return np.zeros_like(Q, dtype=np.int32), 0
 
     threshold = mu + sigma_threshold * sigma
-    mask = Q > threshold
+    # A negative statistical threshold can otherwise select pure strain.
+    mask = (Q > 0) & (Q > threshold)
 
     # Connected-component labeling
     structure = ndimage.generate_binary_structure(Q.ndim, 1)

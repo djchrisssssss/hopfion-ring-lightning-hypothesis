@@ -16,8 +16,9 @@ python scripts/run_helicity_scan.py --dataset MHD_64 --split train --max-snapsho
 
 The CLI reads the first N unnormalized one-frame windows in dataset order
 with grid spacing `dx=1`. Adjacent snapshots can belong to the same trajectory.
-The CLI defaults to Hugging Face. Use `--base-path` for local files. The YAML
-is a reference. The CLI takes flags only. See [The Well sampling and channel
+The CLI defaults to Hugging Face. For local data downloaded with
+`the-well-download --dataset MHD_64 --split train --first-only --base-path ./data`, pass `--base-path ./data/datasets`
+to the scan CLI. The YAML is a reference. The CLI takes flags only. See [The Well sampling and channel
 conventions](https://polymathic-ai.org/the_well/tutorials/dataset/) and
 [MHD_64 metadata](https://huggingface.co/datasets/polymathic-ai/MHD_64/blob/main/MHD_64.yaml).
 

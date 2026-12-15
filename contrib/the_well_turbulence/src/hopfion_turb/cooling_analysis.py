@@ -259,34 +259,23 @@ def build_cooling_stability_phase_diagram(
 def map_to_atmospheric_conditions(
     t_cool_critical: float,
     dataset_time_unit: float = 1.0,
-) -> dict[str, float]:
-    """Map cooling analysis results to atmospheric ball lightning conditions.
+) -> dict[str, float | bool | tuple[float, float]]:
+    """Compare a supplied cooling time with an illustrative range in seconds.
 
-    Atmospheric conditions:
-    - T_surface ~ 4200 K (Cen et al. 2014)
-    - P ~ 1 atm
-    - Radiative cooling dominated by N₂, O₂ molecular emission
-    - Estimated t_cool ~ 1-10 s for partially ionized air at 4200 K
-
-    Args:
-        t_cool_critical: Critical cooling time from dataset analysis.
-        dataset_time_unit: Physical time per dataset time unit.
-
-    Returns:
-        Dictionary with atmospheric mapping results.
+    The 0.5–10 s interval and 3 s reference are assumed for this example.
+    They carry no atmospheric calibration. The legacy key
+    `atm_in_optimal_range` only tests interval membership. Callers must
+    assess the uncertainty of a fitted peak separately.
     """
-    # Atmospheric radiative cooling estimates
-    # At T ~ 4200 K, partially ionized air:
-    # Cooling rate ~ n² Λ(T) where Λ is the cooling function
-    # For atomic line emission: Λ ~ 10⁻²³ - 10⁻²² erg cm³/s at ~4000 K
-    # n ~ 10²⁵ m⁻³ at 1 atm
-    # t_cool_atm ~ nkT / (n²Λ) ~ kT/(nΛ) ~ 1-10 s
-
-    t_cool_atm_low = 0.5  # seconds (strong cooling, metallic vapor)
-    t_cool_atm_high = 10.0  # seconds (weak cooling, pure air)
-    t_cool_atm_typical = 3.0  # seconds
-
-    t_cool_crit_physical = t_cool_critical * dataset_time_unit
+    if not np.isfinite(t_cool_critical) or t_cool_critical <= 0:
+        raise ValueError("t_cool_critical must be finite and positive")
+    if not np.isfinite(dataset_time_unit) or dataset_time_unit <= 0:
+        raise ValueError("dataset_time_unit must be finite and positive")
+    t_cool_atm_low, t_cool_atm_high = 0.5, 10.0
+    t_cool_atm_typical = 3.0
+    t_cool_crit_physical = float(t_cool_critical) * float(dataset_time_unit)
+    if not np.isfinite(t_cool_crit_physical) or t_cool_crit_physical <= 0:
+        raise ValueError("Physical cooling time must be finite and positive")
 
     return {
         "t_cool_critical_dataset": t_cool_critical,
@@ -294,5 +283,5 @@ def map_to_atmospheric_conditions(
         "t_cool_atm_range_s": (t_cool_atm_low, t_cool_atm_high),
         "t_cool_atm_typical_s": t_cool_atm_typical,
         "atm_in_optimal_range": t_cool_atm_low <= t_cool_crit_physical <= t_cool_atm_high,
-        "ratio_atm_to_critical": t_cool_atm_typical / max(t_cool_crit_physical, 1e-10),
+        "ratio_atm_to_critical": t_cool_atm_typical / t_cool_crit_physical,
     }

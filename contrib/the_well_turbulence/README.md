@@ -19,11 +19,13 @@ in dataset order. Consecutive frames can belong to one trajectory. It
 selects velocity by channel name, computes gradients with `dx=1` and uses
 periodic differencing only when all reported boundaries are periodic.
 For mixed boundaries it uses one-sided differences at all edges, so
-interpret near-edge values with care. The Q criterion compares rotation
-and strain. The catalog's circulation proxy sums vorticity magnitude
+interpret near-edge values with care. Cores must exceed both Q = 0 and the mean Q plus the selected number
+of standard deviations (`--sigma-threshold`, finite and nonnegative). The catalog's circulation proxy sums vorticity magnitude
 times cell area and lacks orientation or a defined integration surface in 3D.
 
-Use `--base-path` for local files. The CLI defaults to Hugging Face and
+For local data downloaded with
+`the-well-download --dataset turbulent_radiative_layer_2D --split train --first-only --base-path ./data`, pass `--base-path ./data/datasets`
+to the scan CLI. The CLI defaults to Hugging Face and
 accepts flags only. The YAML is a reference for possible analyses.
 `--max-snapshots` replaces `--max-trajectories`, which remains an alias.
 HDF5 groups are named `snapshot_NNNN`. JSON reports counts per snapshot,
@@ -41,7 +43,10 @@ the channel order and failed indices. A partial scan exits unsuccessfully.
   A fitted peak needs at least four distinct bins for a finite standard
   error, which assumes independent, equal-variance bin means.
 - `boundary_layer.py` and the atmospheric mapping helper use illustrative
-  physical assumptions. They require independent calibration.
+  physical assumptions. The 0.5–10 s range and 3 s reference are examples
+  requiring independent calibration. Pass only finite positive times and
+  units to the mapping helper. Check peak uncertainty before interpreting
+  the result.
 
 The CLI and notebook count candidates in snapshots. They do not perform
 these lifetime, cooling or boundary-layer analyses.

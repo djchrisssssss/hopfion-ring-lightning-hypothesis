@@ -59,3 +59,15 @@ def test_snapshot_export(mhd, partial, tmp_path, monkeypatch):
             assert "Q_H" not in first
         else:
             assert first["mean_enstrophy"] > 0
+
+
+@pytest.mark.parametrize("script_name", ["run_helicity_scan", "run_vortex_detection"])
+@pytest.mark.parametrize("value", ["nan", "inf", "-1"])
+def test_invalid_threshold_fails_before_opening_output(script_name, value, monkeypatch, capsys):
+    root = Path(__file__).resolve().parents[2]
+    script, = root.glob(f"contrib/*/scripts/{script_name}.py")
+    monkeypatch.setattr(sys, "argv", [str(script), "--sigma-threshold", value])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    assert "--sigma-threshold must be finite and nonnegative" in capsys.readouterr().err

@@ -35,6 +35,8 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if args.max_snapshots is not None and args.max_snapshots < 1:
         parser.error("--max-snapshots must be positive")
+    if not np.isfinite(args.sigma_threshold) or args.sigma_threshold < 0:
+        parser.error("--sigma-threshold must be finite and nonnegative")
     return args
 
 

@@ -139,5 +139,28 @@ class TestVortexCensus:
         assert isinstance(cores, list)
 
 
+def test_pure_strain_cannot_form_a_vortex():
+    # The slowly stretching strip exceeds mean Q + 2 sigma despite Q < 0.
+    v = np.zeros((2, 64, 8))
+    slope = np.ones(64)
+    slope[28:34] = 0.1
+    v[0] = slope.cumsum()[:, None]
+    cores, field = compute_vortex_census(v, periodic=False)
+    assert field.Q_criterion.max() < 0
+    assert field.enstrophy.max() == 0
+    assert not cores
+
+
+def test_invalid_q_is_not_an_empty_census():
+    with pytest.raises(ValueError, match="finite Q"):
+        detect_vortex_cores(np.array([[np.nan]]))
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "-1"])
+def test_invalid_q_threshold(value):
+    with pytest.raises(ValueError, match="sigma_threshold"):
+        detect_vortex_cores(np.zeros((2, 2)), sigma_threshold=float(value))
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
