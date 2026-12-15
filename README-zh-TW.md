@@ -2,6 +2,8 @@
 
 # Hopfion 環閃電假說：形成時限與觀測檢驗
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218839.svg)](https://doi.org/10.5281/zenodo.25218839)
+
 **Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [kriss@scallop.io](mailto:kriss@scallop.io)
 
 部分球狀閃電事件的起點，會不會是一個磁通彼此鏈結的渦環？Hopfion 假說提出，磁鏈結、氣體環流與發光的先後順序，有機會區分短暫磁核與純流體渦環。
@@ -40,10 +42,41 @@ python analysis/figures.py
 
 [PDF 與可編輯 LaTeX 建置](latex/README.md) 需要 Tectonic 和繁體中文字型。[磁流體](contrib/the_well_mhd/)與[湍流](contrib/the_well_turbulence/)套件供探索使用。v0.9 修訂了欄位選取與輸出格式，舊掃描結果須重新產生。
 
-## 版本與引用
+## 如何引用
 
-- **v0.9.1**　僅更正作者所屬單位為 Aomi Labs，研究內容與 v0.9 相同。請依 [CITATION.cff](CITATION.cff) 引用並註明 Git 版本。
-- **v0.9**　請依 [CITATION.cff](CITATION.cff) 引用並註明 Git 版本。下方 Zenodo DOI 對應舊版。歡迎提出修正或反證。
+引用特定研究結果時，請使用 v0.9.1 的版本 DOI。引用整個持續發展的研究專案時，可使用概念 DOI，它永遠指向最新版本。只有在談到舊版文字時才引用 v0.7。
+
+> Lai, K. (2026). *Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests*（Hopfion 環閃電假說：形成時限與觀測檢驗）(Version 0.9.1) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25218839
+
+```bibtex
+@misc{lai2026hopfion,
+  author    = {Lai, Kris},
+  title     = {Hopfion (Ring) Lightning Hypothesis --- Formation Timescales and Observational Tests},
+  year      = {2026},
+  version   = {0.9.1},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25218839},
+  url       = {https://doi.org/10.5281/zenodo.25218839},
+  note      = {Preprint, not peer reviewed}
+}
+```
+
+| 項目 | 連結 |
+|---|---|
+| v0.9.1 版本 DOI | [10.5281/zenodo.25218839](https://doi.org/10.5281/zenodo.25218839) |
+| 全部版本（概念 DOI） | [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336) |
+| v0.7 歷史 DOI | [10.5281/zenodo.17510337](https://doi.org/10.5281/zenodo.17510337) |
+| Zenodo 紀錄 | [https://zenodo.org/records/25218839](https://zenodo.org/records/25218839) |
+| GitHub 發布版 | [v0.9.1](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1) |
+| 作者 | Kris Lai，Aomi Labs，[ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826) |
+| 授權 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+典藏的 PDF 與 LaTeX 壓縮檔即 GitHub v0.9.1 發布版的檔案，與 Zenodo 典藏逐位元相同，檔案內不印 DOI。DOI 與引用資料以 Zenodo 和 [CITATION.cff](CITATION.cff) 為準。本文尚未經同儕審查。
+
+## 版本歷史
+
+- **v0.9.1**　僅更正作者所屬單位為 Aomi Labs，研究內容與 v0.9 相同。[Zenodo](https://zenodo.org/records/25218839) · [GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1)。
+- **v0.9**　[僅 GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9)，未曾存入 Zenodo。歡迎提出修正或反證。
 - **v0.8**　[物理修正與 v0.7 歷史檢查表](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/zh-TW/VERIFICATION-REPORT-zh-TW.md)。早期 52 項檢查未發現量綱、正規化與動力學問題。
 - **v0.7**　[舊版典藏](https://doi.org/10.5281/zenodo.17510337)
 

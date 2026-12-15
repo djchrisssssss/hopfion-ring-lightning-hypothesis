@@ -2,6 +2,8 @@
 
 # Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218839.svg)](https://doi.org/10.5281/zenodo.25218839)
+
 **Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [kriss@scallop.io](mailto:kriss@scallop.io)
 
 Could some instances of ball lightning begin as a vortex ring with linked magnetic flux? Our Hopfion hypothesis predicts that the order in which magnetic linkage, circulation and light appear can distinguish a transient magnetic core from a purely fluid vortex.
@@ -40,12 +42,43 @@ python analysis/figures.py
 
 The [PDF and editable LaTeX build](latex/README.md) needs Tectonic and a Traditional Chinese font. The [MHD](contrib/the_well_mhd/) and [turbulence](contrib/the_well_turbulence/) packages are exploratory. Old scan outputs need regeneration after the v0.9 schema and field-selection changes.
 
-## Versions and citation
+## Cite this work
 
-- **v0.9.1** — corrects the author affiliation to Aomi Labs; the research content is unchanged from v0.9. Cite the Git revision with [CITATION.cff](CITATION.cff).
-- **v0.9** — cite the Git revision with [CITATION.cff](CITATION.cff). The Zenodo DOI below refers to the earlier edition. Corrections and attempts to falsify the hypothesis are welcome.
+Cite a specific result with the v0.9.1 version DOI. Cite the whole evolving project with the concept DOI, which always resolves to the latest version. Cite v0.7 only when you refer to that historical text.
+
+> Lai, K. (2026). *Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests* (Version 0.9.1) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25218839
+
+```bibtex
+@misc{lai2026hopfion,
+  author    = {Lai, Kris},
+  title     = {Hopfion (Ring) Lightning Hypothesis --- Formation Timescales and Observational Tests},
+  year      = {2026},
+  version   = {0.9.1},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25218839},
+  url       = {https://doi.org/10.5281/zenodo.25218839},
+  note      = {Preprint, not peer reviewed}
+}
+```
+
+| Item | Link |
+|---|---|
+| v0.9.1 version DOI | [10.5281/zenodo.25218839](https://doi.org/10.5281/zenodo.25218839) |
+| All versions (concept DOI) | [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336) |
+| v0.7 historical DOI | [10.5281/zenodo.17510337](https://doi.org/10.5281/zenodo.17510337) |
+| Zenodo record | [https://zenodo.org/records/25218839](https://zenodo.org/records/25218839) |
+| GitHub release | [v0.9.1](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1) |
+| Author | Kris Lai, Aomi Labs, [ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+The archived PDFs and LaTeX archive are the files of the v0.9.1 GitHub release and are byte-identical to the Zenodo deposit. They do not print the DOI. The DOI and citation data are provided by Zenodo and [CITATION.cff](CITATION.cff). This work has not been peer reviewed.
+
+## Version history
+
+- **v0.9.1** — corrects the author affiliation to Aomi Labs; the research content is unchanged from v0.9. [Zenodo](https://zenodo.org/records/25218839) · [GitHub release](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1).
+- **v0.9** — [GitHub release only](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9); it was never deposited on Zenodo. Corrections and attempts to falsify the hypothesis are welcome.
 - **v0.8** — [physics corrections and the historical v0.7 checklist](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/en/VERIFICATION-REPORT.md). The earlier 52 checks missed errors in dimensions, normalization and dynamics.
-- **v0.7** — [archived edition only](https://doi.org/10.5281/zenodo.17510337)
+- **v0.7** — [archived edition](https://doi.org/10.5281/zenodo.17510337)
 
 ## Co-Created With
 

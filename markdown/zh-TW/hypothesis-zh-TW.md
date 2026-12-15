@@ -10,7 +10,7 @@
 
 - **作者**　Kris Lai · Aomi Labs · [ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826)
 - **版本**　v0.9.1 · 2026-12-15 · 研究假說 · 未經同儕審查 · 初稿 2025-10-30 · CC BY 4.0
-- **典藏**　[Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337) 收錄舊稿。引用本版時請註明 Git 標籤。
+- **典藏**　[Zenodo v0.9.1](https://doi.org/10.5281/zenodo.25218839)（全部版本：[10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336)）。舊稿為 [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337)。
 - **揭露**　撰稿與檢查採用 AI 輔助。[專案說明](../../README-zh-TW.md) 列出工具，[驗證報告](VERIFICATION-REPORT-zh-TW.md) 說明檢驗範圍。
 
 ## 第1章　圓形影像背後的環
