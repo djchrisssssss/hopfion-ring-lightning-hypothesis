@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218839.svg)](https://doi.org/10.5281/zenodo.25218839)
 
-**Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [kriss@scallop.io](mailto:kriss@scallop.io)
+**Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [k@aomilabs.com](mailto:k@aomilabs.com)
 
 Could some instances of ball lightning begin as a vortex ring with linked magnetic flux? Our Hopfion hypothesis predicts that the order in which magnetic linkage, circulation and light appear can distinguish a transient magnetic core from a purely fluid vortex.
 
