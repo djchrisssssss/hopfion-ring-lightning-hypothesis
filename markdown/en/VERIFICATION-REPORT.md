@@ -1,6 +1,6 @@
 # Verification report — Hopfion (Ring) Lightning Hypothesis
 
-**v0.9 · 2026-12-15 · GitHub release** · [Paper](hypothesis-en.md) · [繁體中文](../zh-TW/VERIFICATION-REPORT-zh-TW.md)
+**v0.9.1 · 2026-12-15 · GitHub release** · [Paper](hypothesis-en.md) · [繁體中文](../zh-TW/VERIFICATION-REPORT-zh-TW.md)
 
 The calculations constrain a model. They supply no direct observation of a magnetic Hopfion in air. The manuscript retains the linked-core hypothesis as a candidate during formation. A fluid vortex and sustained driving provide competing explanations.
 

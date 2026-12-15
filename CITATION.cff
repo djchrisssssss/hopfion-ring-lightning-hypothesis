@@ -2,12 +2,12 @@ cff-version: 1.2.0
 message: "Please cite the manuscript version and Git commit you consulted. The older Zenodo DOI identifies v0.7."
 title: "Companion calculations for the Hopfion (Ring) Lightning Hypothesis"
 type: software
-version: "0.9"
+version: "0.9.1"
 date-released: 2026-12-15
 authors:
   - family-names: Lai
     given-names: Kris
-    affiliation: Scallop Labs
+    affiliation: Aomi Labs
     orcid: "https://orcid.org/0009-0000-2223-4826"
 repository-code: "https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis"
 license: CC-BY-4.0
@@ -19,6 +19,6 @@ preferred-citation:
       given-names: Kris
       orcid: "https://orcid.org/0009-0000-2223-4826"
   year: 2026
-  version: "0.9"
-  notes: "Bilingual research hypothesis. Cite the v0.9 tag or the Git revision."
-  url: "https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9"
+  version: "0.9.1"
+  notes: "Bilingual research hypothesis. Cite the v0.9.1 tag or the Git revision."
+  url: "https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1"
