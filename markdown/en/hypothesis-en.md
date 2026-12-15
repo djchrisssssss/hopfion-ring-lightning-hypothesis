@@ -10,7 +10,7 @@ At 4,200 K, with conductivity 7.2 S/m and gradient scale 0.10 m, magnetic diffus
 
 - **Author** — Kris Lai · Aomi Labs · [ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826)
 - **Version** — v0.9.1 · 2026-12-15 · research hypothesis · not peer reviewed · first draft 2025-10-30 · CC BY 4.0
-- **Archive** — [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337) contains an earlier text. Cite this edition using its Git tag.
+- **Archive** — [Zenodo v0.9.1](https://doi.org/10.5281/zenodo.25218839) (all versions: [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336)). The earlier text is [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337).
 - **Disclosure** — AI-assisted drafting and review. The [project notes](../../README.md) list the tools and the [verification report](VERIFICATION-REPORT.md) defines the checks.
 
 ## Chapter 1 — The ring behind a round image
