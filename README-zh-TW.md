@@ -1,8 +1,8 @@
-[English](README.md) · **v0.9** · 2026-12-15 · [GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9) · 未經同儕審查
+[English](README.md) · **v0.9.1** · 2026-12-15 · [GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1) · 未經同儕審查
 
 # Hopfion 環閃電假說：形成時限與觀測檢驗
 
-**Kris Lai** · Scallop Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [kriss@scallop.io](mailto:kriss@scallop.io)
+**Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [kriss@scallop.io](mailto:kriss@scallop.io)
 
 部分球狀閃電事件的起點，會不會是一個磁通彼此鏈結的渦環？Hopfion 假說提出，磁鏈結、氣體環流與發光的先後順序，有機會區分短暫磁核與純流體渦環。
 
@@ -42,6 +42,7 @@ python analysis/figures.py
 
 ## 版本與引用
 
+- **v0.9.1**　僅更正作者所屬單位為 Aomi Labs，研究內容與 v0.9 相同。請依 [CITATION.cff](CITATION.cff) 引用並註明 Git 版本。
 - **v0.9**　請依 [CITATION.cff](CITATION.cff) 引用並註明 Git 版本。下方 Zenodo DOI 對應舊版。歡迎提出修正或反證。
 - **v0.8**　[物理修正與 v0.7 歷史檢查表](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/zh-TW/VERIFICATION-REPORT-zh-TW.md)。早期 52 項檢查未發現量綱、正規化與動力學問題。
 - **v0.7**　[舊版典藏](https://doi.org/10.5281/zenodo.17510337)

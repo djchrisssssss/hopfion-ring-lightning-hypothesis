@@ -1,6 +1,6 @@
 # 驗證報告 — Hopfion 環閃電假說
 
-**v0.9 · 2026-12-15 · GitHub 發布版** · [主稿](hypothesis-zh-TW.md) · [English](../en/VERIFICATION-REPORT.md)
+**v0.9.1 · 2026-12-15 · GitHub 發布版** · [主稿](hypothesis-zh-TW.md) · [English](../en/VERIFICATION-REPORT.md)
 
 本次計算約束模型的適用條件，尚無大氣磁性 Hopfion 的直接觀測。主稿保留形成初期存在鏈結磁核的候選假說，並以流體渦環與持續驅動作為競爭解釋。
 

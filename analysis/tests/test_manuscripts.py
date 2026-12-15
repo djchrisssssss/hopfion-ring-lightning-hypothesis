@@ -44,7 +44,7 @@ def test_citations():
 
 def test_version_and_local_links():
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text())
-    assert cff["version"] == cff["preferred-citation"]["version"] == "0.9"
+    assert cff["version"] == cff["preferred-citation"]["version"] == "0.9.1"
     assert cff["preferred-citation"]["title"] == PAPERS[0].read_text().splitlines()[0][2:]
     for path in [*PAPERS, *ROOT.glob("README*.md"), *ROOT.glob("markdown/*/VERIFICATION*.md")]:
         text = path.read_text()
