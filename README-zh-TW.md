@@ -89,11 +89,12 @@ python analysis/figures.py
 - [GPT-5](https://openai.com/)（OpenAI）— 理論審訂與結構整合
 - [Claude Opus 4](https://anthropic.com/)（Anthropic）— 文件搬運與格式化
 - [Claude Opus 5.5](https://anthropic.com/)（Anthropic）— v0.8 物理重新審查、修正與定量檢驗
+- [Claude Sonnet 5.5](https://anthropic.com/)（Anthropic）— v0.9.1 單位更正、Zenodo 典藏與引用同步
 
 **工具：**
 - [OpenAI Codex](https://openai.com/codex/) — v0.9 論文修訂、數值檢查、程式修正與排版
 - [OpenClaw](https://github.com/openclaw/openclaw) — AI 閘道器與代理人執行環境
-- [Claude Code](https://claude.ai/claude-code) — Anthropic 的代理人編程工具
+- [Claude Code](https://claude.ai/claude-code) — Anthropic 的代理人編程工具；用於 v0.9.1 發布、PDF 重建與 Zenodo 典藏
 
 ---
 
