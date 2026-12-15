@@ -6,10 +6,24 @@ import pytest
 from hopfion_turb.vortex_detection import (
     compute_velocity_gradient,
     compute_q_criterion,
+    extract_velocity_from_well,
     detect_vortex_cores,
     extract_vortex_properties,
     compute_vortex_census,
 )
+
+
+@pytest.mark.parametrize("dim", [2, 3])
+def test_velocity_from_packed_window(dim):
+    axes = "xyz"[:dim]
+    names = ["density", "pressure"] + [f"velocity_{a}" for a in reversed(axes)]
+    fields = np.broadcast_to(np.arange(len(names)), (1,) + (5,) * dim + (len(names),))
+    v = extract_velocity_from_well({"input_fields": fields}, names)
+    assert v.shape == (dim,) + (5,) * dim
+    for i, axis in enumerate(axes):
+        assert np.all(v[i] == names.index(f"velocity_{axis}"))
+    with pytest.raises(ValueError):
+        extract_velocity_from_well({"input_fields": fields}, ["density"] * len(names))
 
 
 class TestVelocityGradient:
@@ -123,6 +137,29 @@ class TestVortexCensus:
         cores, fields = compute_vortex_census(v)
         assert fields.Q_criterion.shape == (16, 16, 16)
         assert isinstance(cores, list)
+
+
+def test_pure_strain_cannot_form_a_vortex():
+    # The slowly stretching strip exceeds mean Q + 2 sigma despite Q < 0.
+    v = np.zeros((2, 64, 8))
+    slope = np.ones(64)
+    slope[28:34] = 0.1
+    v[0] = slope.cumsum()[:, None]
+    cores, field = compute_vortex_census(v, periodic=False)
+    assert field.Q_criterion.max() < 0
+    assert field.enstrophy.max() == 0
+    assert not cores
+
+
+def test_invalid_q_is_not_an_empty_census():
+    with pytest.raises(ValueError, match="finite Q"):
+        detect_vortex_cores(np.array([[np.nan]]))
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "-1"])
+def test_invalid_q_threshold(value):
+    with pytest.raises(ValueError, match="sigma_threshold"):
+        detect_vortex_cores(np.zeros((2, 2)), sigma_threshold=float(value))
 
 
 if __name__ == "__main__":

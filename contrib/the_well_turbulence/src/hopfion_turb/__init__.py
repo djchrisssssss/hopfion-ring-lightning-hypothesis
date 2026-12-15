@@ -1,9 +1,10 @@
-"""Hopfion stability analysis in turbulent environments using The Well datasets."""
+"""Vortex and cooling diagnostics using The Well datasets."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .vortex_detection import (
     compute_q_criterion,
+    extract_velocity_from_well,
     compute_lambda2,
     compute_vortex_census,
     detect_vortex_cores,

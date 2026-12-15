@@ -115,6 +115,36 @@ class TestCriticalCoolingTime:
         # Monotonic increasing → endpoint at 10.0
         assert tc_crit == pytest.approx(10.0)
 
+    @pytest.mark.parametrize("values, expected", [
+        ([9, 1, 8], 10), ([8, 9, 1], 0.1), ([4, 4, 4], 0.1),
+        ([0.003, 0.001, 0.002], 10), ([3, 1, 3], 1),
+    ])
+    def test_ambiguous_or_monotonic_unsorted(self, values, expected):
+        peak, uncertainty = find_critical_cooling_time([10, 0.1, 1], values)
+        assert peak == expected
+        assert np.isinf(uncertainty)
+
+    def test_invalid_and_duplicate_bins(self):
+        peak, unc = find_critical_cooling_time(
+            [np.nan, 0, -1, 0.1, 1, 1, 10, 100, 1000],
+            [10, 10, 10, 2, 3, 5, 2, np.inf, np.nan],
+        )
+        assert peak == pytest.approx(1)
+        assert np.isinf(unc)
+
+    def test_no_observations(self):
+        for times, values in [([], []), ([0.1, 1], [np.nan, np.inf])]:
+            peak, unc = find_critical_cooling_time(times, values)
+            assert np.isnan(peak) and np.isinf(unc)
+
+    def test_fit_and_standard_error_scale_with_time_only(self):
+        times = np.array([0.1, 0.3, 1, 3, 10])
+        means = np.array([2, 5, 10, 6, 3])
+        peak, unc = find_critical_cooling_time(times, means)
+        assert 0 < unc < peak
+        rescaled = find_critical_cooling_time(2 * times, 10 * means)
+        assert rescaled == pytest.approx((2 * peak, 2 * unc))
+
     def test_two_points(self):
         """With only 2 points, should return the one with higher lifetime."""
         t_cool = np.array([0.1, 1.0])
@@ -143,15 +173,19 @@ class TestCoolingStabilityPhaseDiagram:
         assert result.t_cool_critical > 0
 
     def test_empty_bins(self):
-        """Missing t_cool values should get zero entries."""
+        """Missing bins have zero counts and are excluded from the fit."""
         t_cool = np.array([0.1, 1.0, 10.0])
         lifetime_data = {
-            1.0: np.array([5, 8]),
+            1.0: np.array([5, 8, np.nan, np.inf]),
         }
 
         result = build_cooling_stability_phase_diagram(t_cool, lifetime_data)
-        assert result.mean_lifetimes[0] == 0.0
-        assert result.n_vortices[0] == 0
+        assert np.isnan(result.mean_lifetimes[0])
+        assert np.isnan(result.std_lifetimes[0])
+        assert np.isnan(result.max_lifetimes[0])
+        assert result.t_cool_critical == 1.0
+        assert np.isinf(result.critical_uncertainty)
+        assert result.n_vortices.tolist() == [0, 2, 0]
 
 
 class TestAtmosphericMapping:
@@ -180,3 +214,16 @@ class TestAtmosphericMapping:
         assert r2["t_cool_critical_physical_s"] == pytest.approx(
             2.0 * r1["t_cool_critical_physical_s"]
         )
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), 0.0, -1.0])
+def test_invalid_cooling_times_cannot_exclude_a_scenario(value):
+    with pytest.raises(ValueError, match="t_cool_critical"):
+        map_to_atmospheric_conditions(value)
+    with pytest.raises(ValueError, match="dataset_time_unit"):
+        map_to_atmospheric_conditions(1.0, dataset_time_unit=value)
+
+
+def test_mapping_preserves_small_positive_times():
+    result = map_to_atmospheric_conditions(1e-12)
+    assert result["ratio_atm_to_critical"] == pytest.approx(3e12)

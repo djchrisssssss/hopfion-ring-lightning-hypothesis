@@ -1,6 +1,6 @@
-"""Hopfion topology detection and analysis using The Well MHD datasets."""
+"""Helicity and morphology diagnostics using The Well MHD datasets."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .helicity import (
     compute_magnetic_helicity,
@@ -8,6 +8,7 @@ from .helicity import (
     compute_helicity_density,
     compute_helicity_timeseries,
     compute_cross_helicity,
+    compute_fractional_helicity,
     compute_relative_helicity,
     verify_divergence_free,
     generate_hopf_ranada_field,

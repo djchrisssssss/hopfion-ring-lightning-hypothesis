@@ -4,7 +4,6 @@ Implements multiple vortex identification criteria:
 - Q-criterion: Q = (1/2)(|Ω|² - |S|²)
 - Enstrophy: ξ = |ω|² = |∇×v|²
 - Lambda-2 criterion (Jeong & Hussain 1995)
-- Pressure minima cross-validation
 
 References:
     Hunt et al. (1988) CTR Report S88, 193-208 (Q-criterion)
@@ -19,6 +18,24 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 from scipy import ndimage
+
+
+def extract_velocity_from_well(
+    sample: dict, field_names: list[str],
+) -> NDArray[np.float64]:
+    """Select x, y[, z] velocity channels from a one-step WellDataset window."""
+    fields = sample["input_fields"]
+    if hasattr(fields, "detach"):
+        fields = fields.detach().cpu().numpy()
+    fields = np.asarray(fields)
+    ndim = fields.ndim - 2
+    if ndim not in (2, 3) or fields.shape[0] != 1 or fields.shape[-1] != len(field_names):
+        raise ValueError("Expected one 2D or 3D snapshot with matching channel names")
+    names = [f"velocity_{axis}" for axis in "xyz"[:ndim]]
+    if any(field_names.count(name) != 1 for name in names):
+        raise ValueError(f"Expected one channel each for {names}")
+    components = fields[0][..., [field_names.index(name) for name in names]]
+    return np.moveaxis(components, -1, 0).astype(np.float64, copy=False)
 
 
 @dataclass
@@ -166,7 +183,7 @@ def detect_vortex_cores(
     sigma_threshold: float = 2.0,
     min_volume: int = 4,
 ) -> tuple[NDArray[np.int32], int]:
-    """Detect vortex cores from Q-criterion field.
+    """Detect connected regions above both zero and a statistical Q cutoff.
 
     Args:
         Q: Q-criterion field, shape (N1, N2, ...).
@@ -177,6 +194,10 @@ def detect_vortex_cores(
         labeled: Labeled array with vortex core IDs.
         n_cores: Number of detected cores.
     """
+    if not np.isfinite(sigma_threshold) or sigma_threshold < 0:
+        raise ValueError("sigma_threshold must be finite and nonnegative")
+    if not np.isfinite(Q).all():
+        raise ValueError("Expected a finite Q field")
     mu = np.mean(Q)
     sigma = np.std(Q)
 
@@ -184,7 +205,8 @@ def detect_vortex_cores(
         return np.zeros_like(Q, dtype=np.int32), 0
 
     threshold = mu + sigma_threshold * sigma
-    mask = Q > threshold
+    # A negative statistical threshold can otherwise select pure strain.
+    mask = (Q > 0) & (Q > threshold)
 
     # Connected-component labeling
     structure = ndimage.generate_binary_structure(Q.ndim, 1)

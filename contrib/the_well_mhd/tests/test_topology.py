@@ -1,4 +1,4 @@
-"""Tests for topological structure detection module."""
+"""Geometry and tracking tests on voxelized excursion sets."""
 
 import numpy as np
 import pytest
@@ -8,7 +8,6 @@ from hopfion_well.topology import (
     track_structures,
     compute_structure_statistics,
     _compute_inertia_eigenvalues,
-    _classify_morphology,
 )
 
 
@@ -43,22 +42,54 @@ class TestDetectStructures:
 
 
 class TestMorphologyClassification:
-    def test_blob(self):
-        """Equal eigenvalues → blob."""
-        eigenvalues = np.array([1.0, 1.0, 1.0])
-        assert _classify_morphology(eigenvalues) == "blob"
+    @pytest.mark.parametrize("axis", [(0, 0, 1), (1, 0, 0), (1, 2, 3)])
+    @pytest.mark.parametrize("shape, expected", [
+        ("torus", "ring"), ("disk", "blob"), ("tube", "tube"),
+        ("open_arc", "blob"), ("hollow_disk", "blob"),
+    ])
+    def test_voxel_masks(self, axis, shape, expected):
+        # Rotate analytically before sampling to avoid resampling artifacts.
+        xyz = np.mgrid[-16:17, -16:17, -16:17]
+        normal = axis / np.linalg.norm(axis)
+        z = np.einsum("i,ijkl->jkl", normal, xyz)
+        r = np.sqrt(np.maximum(0, np.sum(xyz**2, axis=0) - z**2))
+        mask = (r - 9)**2 + z**2 <= 3**2
+        if shape == "open_arc":
+            radial = np.cross(normal, [0, 1, 0])
+            radial /= np.linalg.norm(radial)
+            along = np.einsum("i,ijkl->jkl", radial, xyz)
+            across = np.einsum("i,ijkl->jkl", np.cross(normal, radial), xyz)
+            mask &= (along <= 0) | (abs(across) > 2)
+        elif shape == "tube":
+            mask = (r <= 3) & (abs(z) <= 12)
+        elif shape in ("disk", "hollow_disk"):
+            mask = (r <= 12) & (abs(z) <= 3)
+            if shape == "hollow_disk":
+                mask &= (r > 5) | (abs(z) > 1)
+        component, = detect_helicity_structures(-mask.astype(float), dx=0.5)
+        i1, i2, i3 = component.eigenvalues
+        assert i3 <= i1 + i2 + 1e-8
+        assert component.morphology == expected
+        assert component.local_helicity == -mask.sum() * 0.5**3
 
-    def test_tube(self):
-        """One small eigenvalue, two large → tube (prolate/rod)."""
-        eigenvalues = np.array([0.05, 0.475, 0.475]) * 3
-        morphology = _classify_morphology(eigenvalues, ring_threshold=0.3)
-        assert morphology == "tube"
+    def test_opposite_tails_are_separate(self):
+        h = np.zeros((16, 16, 16))
+        h[4:6, 4:6, 4:6] = 1.0
+        h[6:8, 4:6, 4:6] = -2.0
+        structures = detect_helicity_structures(h)
+        assert [s.local_helicity for s in structures] == [-16, 8]
+        tracks = track_structures([structures, structures, []])
+        assert tracks[0].peak_abs_local_helicity == 16
+        assert tracks[0].mean_local_helicity == -16
 
-    def test_ring(self):
-        """One large eigenvalue, two small → ring (oblate/disk)."""
-        eigenvalues = np.array([0.1, 0.1, 10.0])
-        morphology = _classify_morphology(eigenvalues, tube_threshold=3.0)
-        assert morphology == "ring"
+    def test_multiple_tunnels_and_cavity(self):
+        # Two tunnels plus one cavity also give Euler characteristic zero.
+        h = np.zeros((40, 40, 40))
+        h[10:30, 10:30, 17:24] = 1
+        h[13:16, 19:22, :] = h[24:27, 19:22, :] = 0
+        h[19:22, 19:22, 19:22] = 0
+        component, = detect_helicity_structures(h)
+        assert component.morphology == "blob"
 
 
 class TestInertiaEigenvalues:
@@ -99,7 +130,7 @@ class TestTracking:
                 centroid=(10.0, 10.0, 10.0),
                 peak_helicity_density=5.0,
                 mean_helicity_density=3.0,
-                local_hopf_charge=0.8,
+                local_helicity=0.8,
                 eigenvalues=(1.0, 1.0, 1.0),
                 morphology="blob",
                 bbox=(5, 5, 5, 15, 15, 15),
@@ -122,7 +153,7 @@ class TestTracking:
                 centroid=(10.0 + t, 10.0, 10.0),  # Move 1 unit per step
                 peak_helicity_density=5.0,
                 mean_helicity_density=3.0,
-                local_hopf_charge=0.8,
+                local_helicity=0.8,
                 eigenvalues=(1.0, 1.0, 1.0),
                 morphology="blob",
                 bbox=(5, 5, 5, 15, 15, 15),
@@ -150,12 +181,12 @@ class TestStatistics:
         s = TopologicalStructure(
             label_id=1, volume=50, centroid=(5, 5, 5),
             peak_helicity_density=3.0, mean_helicity_density=2.0,
-            local_hopf_charge=0.5, eigenvalues=(1, 1, 1),
+            local_helicity=0.5, eigenvalues=(1, 1, 1),
             morphology="blob", bbox=(0, 0, 0, 10, 10, 10),
         )
         track = TrackedStructure(
             track_id=0, birth_time=0, death_time=4, lifetime=5,
-            structures=[s] * 5, peak_hopf_charge=0.5, mean_hopf_charge=0.5,
+            structures=[s] * 5,
             morphology_history=["blob"] * 5,
         )
 

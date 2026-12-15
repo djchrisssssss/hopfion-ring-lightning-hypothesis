@@ -1,5 +1,7 @@
 # Solution Plan — Hopfion (Ring) Lightning Hypothesis
 
+> **Historical document · superseded by v0.9.** This is a record of earlier proposals. Disregard outdated thresholds, Hopf charge conversions, channel indices and predicted lifetimes. See the [current manuscript](../markdown/en/hypothesis-en.md) and [verification report](../markdown/en/VERIFICATION-REPORT.md).
+
 **Version**: v0.7 → v0.8 Upgrade Plan
 **Date**: 2026-03-12
 **Author**: Claude Opus 4 (Anthropic) via Claude Code

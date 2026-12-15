@@ -44,7 +44,7 @@ class CoolingStabilityResult:
     std_lifetimes: NDArray[np.float64]
     max_lifetimes: NDArray[np.float64]
     n_vortices: NDArray[np.int64]
-    t_cool_critical: float  # Optimal cooling time for longest structures
+    t_cool_critical: float  # Estimated peak, sampled maximum, or NaN
     critical_uncertainty: float
 
 
@@ -157,53 +157,61 @@ def find_critical_cooling_time(
     t_cool_values: NDArray[np.float64],
     mean_lifetimes: NDArray[np.float64],
 ) -> tuple[float, float]:
-    """Find the critical cooling time that maximizes structure lifetime.
+    """Estimate a lifetime peak with a quadratic in log cooling time.
 
-    Fits a function with a peak (e.g., skewed Gaussian or log-normal)
-    to the (t_cool, lifetime) data to find the optimal cooling time.
+    Use finite observations at positive times and average duplicate bins.
+    Require a unique observed interior maximum and a well-conditioned,
+    concave fit with a vertex inside the sample range. Otherwise return
+    the best observed bin (earliest tie) and infinite uncertainty. With
+    no valid observations the time is NaN.
 
-    Args:
-        t_cool_values: Cooling time parameter values.
-        mean_lifetimes: Mean vortex lifetime for each cooling time.
-
-    Returns:
-        t_cool_critical: Optimal cooling time.
-        uncertainty: Fit uncertainty on the critical value.
+    The uncertainty is a first-order standard error assuming independent,
+    equal-variance bin means. Three points leave no residual degrees of
+    freedom, so the uncertainty is infinite even for an interior fit.
     """
-    if len(t_cool_values) < 3:
-        idx = np.argmax(mean_lifetimes)
-        return float(t_cool_values[idx]), float("inf")
+    times = np.asarray(t_cool_values, dtype=float)
+    means = np.asarray(mean_lifetimes, dtype=float)
+    if times.ndim != 1 or times.shape != means.shape:
+        raise ValueError("Expected matching 1D cooling times and lifetimes")
 
-    # Use log-space for cooling time (often log-spaced in datasets)
-    log_tc = np.log10(t_cool_values)
+    valid = np.isfinite(times) & (times > 0) & np.isfinite(means) & (means >= 0)
+    if not np.any(valid):
+        return float("nan"), float("inf")
 
-    # Fit a quadratic in log-space to find the peak
+    times, groups, counts = np.unique(times[valid], return_inverse=True, return_counts=True)
+    means = np.bincount(groups, weights=means[valid]) / counts
+    best = int(np.argmax(means))
+    fallback = float(times[best]), float("inf")
+    if best in (0, len(times) - 1) or np.count_nonzero(means == means[best]) > 1:
+        return fallback
+
+    # Center and scale both axes. Avoid exponentiating an extrapolated
+    # vertex when a monotone trend has nearly zero fitted curvature.
+    log_times = np.log(times)
+    span = log_times[-1] - log_times[0]
+    if span <= 0:
+        return fallback
+    x = (log_times - log_times[best]) / span
+    y = (means - means.min()) / np.ptp(means)
+    design = np.column_stack((x**2, x, np.ones_like(x)))
     try:
-        coeffs = np.polyfit(log_tc, mean_lifetimes, 2)
-        a, b, c = coeffs
+        coeffs, _, rank, _ = np.linalg.lstsq(design, y, rcond=1e-8)
+    except np.linalg.LinAlgError:
+        return fallback
+    a, b, _ = coeffs
+    if rank < 3 or a >= -np.finfo(float).eps:
+        return fallback
+    vertex = -b / (2 * a)
+    if not x[0] < vertex < x[-1]:
+        return fallback
 
-        if a >= 0:
-            # No maximum (monotonic) — return endpoint with max lifetime
-            idx = np.argmax(mean_lifetimes)
-            return float(t_cool_values[idx]), float("inf")
-
-        # Peak at log_tc = -b/(2a)
-        log_tc_peak = -b / (2 * a)
-        t_cool_critical = 10**log_tc_peak
-
-        # Uncertainty from curvature: σ ≈ 1/sqrt(|2a|)
-        uncertainty = 10 ** (log_tc_peak + 1.0 / np.sqrt(abs(2 * a))) - t_cool_critical
-
-        # Clamp to data range
-        t_cool_critical = np.clip(
-            t_cool_critical, t_cool_values.min(), t_cool_values.max()
-        )
-
-        return float(t_cool_critical), float(uncertainty)
-
-    except (np.linalg.LinAlgError, ValueError):
-        idx = np.argmax(mean_lifetimes)
-        return float(t_cool_values[idx]), float("inf")
+    peak = float(np.exp(log_times[best] + span * vertex))
+    if len(x) == 3:
+        return peak, float("inf")
+    residual_std = np.linalg.norm(y - design @ coeffs) / np.sqrt(len(x) - 3)
+    gradient = np.array([-vertex / a, -0.5 / a, 0.0])
+    vertex_std = residual_std * np.linalg.norm(gradient @ np.linalg.pinv(design))
+    return peak, peak * float(span * vertex_std)
 
 
 def build_cooling_stability_phase_diagram(
@@ -220,13 +228,15 @@ def build_cooling_stability_phase_diagram(
         CoolingStabilityResult with phase diagram data and critical t_cool.
     """
     n = len(t_cool_values)
-    mean_lt = np.zeros(n)
-    std_lt = np.zeros(n)
-    max_lt = np.zeros(n)
+    # An empty bin is missing data, not a measured zero lifetime.
+    mean_lt = np.full(n, np.nan)
+    std_lt = np.full(n, np.nan)
+    max_lt = np.full(n, np.nan)
     n_vortices = np.zeros(n, dtype=np.int64)
 
     for i, tc in enumerate(t_cool_values):
-        lifetimes = lifetime_data.get(tc, np.array([]))
+        lifetimes = np.asarray(lifetime_data.get(tc, []), dtype=float)
+        lifetimes = lifetimes[np.isfinite(lifetimes) & (lifetimes >= 0)]
         if len(lifetimes) > 0:
             mean_lt[i] = np.mean(lifetimes)
             std_lt[i] = np.std(lifetimes)
@@ -249,34 +259,23 @@ def build_cooling_stability_phase_diagram(
 def map_to_atmospheric_conditions(
     t_cool_critical: float,
     dataset_time_unit: float = 1.0,
-) -> dict[str, float]:
-    """Map cooling analysis results to atmospheric ball lightning conditions.
+) -> dict[str, float | bool | tuple[float, float]]:
+    """Compare a supplied cooling time with an illustrative range in seconds.
 
-    Atmospheric conditions:
-    - T_surface ~ 4200 K (Cen et al. 2014)
-    - P ~ 1 atm
-    - Radiative cooling dominated by N₂, O₂ molecular emission
-    - Estimated t_cool ~ 1-10 s for partially ionized air at 4200 K
-
-    Args:
-        t_cool_critical: Critical cooling time from dataset analysis.
-        dataset_time_unit: Physical time per dataset time unit.
-
-    Returns:
-        Dictionary with atmospheric mapping results.
+    The 0.5–10 s interval and 3 s reference are assumed for this example.
+    They carry no atmospheric calibration. The legacy key
+    `atm_in_optimal_range` only tests interval membership. Callers must
+    assess the uncertainty of a fitted peak separately.
     """
-    # Atmospheric radiative cooling estimates
-    # At T ~ 4200 K, partially ionized air:
-    # Cooling rate ~ n² Λ(T) where Λ is the cooling function
-    # For atomic line emission: Λ ~ 10⁻²³ - 10⁻²² erg cm³/s at ~4000 K
-    # n ~ 10²⁵ m⁻³ at 1 atm
-    # t_cool_atm ~ nkT / (n²Λ) ~ kT/(nΛ) ~ 1-10 s
-
-    t_cool_atm_low = 0.5  # seconds (strong cooling, metallic vapor)
-    t_cool_atm_high = 10.0  # seconds (weak cooling, pure air)
-    t_cool_atm_typical = 3.0  # seconds
-
-    t_cool_crit_physical = t_cool_critical * dataset_time_unit
+    if not np.isfinite(t_cool_critical) or t_cool_critical <= 0:
+        raise ValueError("t_cool_critical must be finite and positive")
+    if not np.isfinite(dataset_time_unit) or dataset_time_unit <= 0:
+        raise ValueError("dataset_time_unit must be finite and positive")
+    t_cool_atm_low, t_cool_atm_high = 0.5, 10.0
+    t_cool_atm_typical = 3.0
+    t_cool_crit_physical = float(t_cool_critical) * float(dataset_time_unit)
+    if not np.isfinite(t_cool_crit_physical) or t_cool_crit_physical <= 0:
+        raise ValueError("Physical cooling time must be finite and positive")
 
     return {
         "t_cool_critical_dataset": t_cool_critical,
@@ -284,5 +283,5 @@ def map_to_atmospheric_conditions(
         "t_cool_atm_range_s": (t_cool_atm_low, t_cool_atm_high),
         "t_cool_atm_typical_s": t_cool_atm_typical,
         "atm_in_optimal_range": t_cool_atm_low <= t_cool_crit_physical <= t_cool_atm_high,
-        "ratio_atm_to_critical": t_cool_atm_typical / max(t_cool_crit_physical, 1e-10),
+        "ratio_atm_to_critical": t_cool_atm_typical / t_cool_crit_physical,
     }

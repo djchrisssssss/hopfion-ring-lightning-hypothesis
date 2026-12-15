@@ -1,0 +1,9 @@
+# Reference environment for the offline checks, Python 3.12
+numpy==2.3.5
+scipy==1.18.1
+scikit-image==0.26.0
+matplotlib==3.10.8
+pytest==9.2.0
+PyYAML==6.0.4
+h5py==3.16.0
+markdown-it-py==3.0.0
