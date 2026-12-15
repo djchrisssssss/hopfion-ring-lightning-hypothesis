@@ -1,6 +1,6 @@
 # 驗證報告 — Hopfion 環閃電假說
 
-**v0.9 · 2026-12-15 · 待審稿** · [主稿](hypothesis-zh-TW.md) · [English](../en/VERIFICATION-REPORT.md)
+**v0.9 · 2026-12-15 · GitHub 發布版** · [主稿](hypothesis-zh-TW.md) · [English](../en/VERIFICATION-REPORT.md)
 
 本次計算約束模型的適用條件，尚無大氣磁性 Hopfion 的直接觀測。主稿保留形成初期存在鏈結磁核的候選假說，並以流體渦環與持續驅動作為競爭解釋。
 
@@ -17,6 +17,8 @@
 ## 重現方法
 
 依照[根目錄指引](../../README-zh-TW.md)，使用 Python 3.12 與指定套件執行 `python scripts/verify.py`。程式會執行原始敏感度和體素腳本、國際單位制基準案例與離線測試，並將測試警告視為錯誤。測試涵蓋圓柱座標投影、解析場模態、形態對照、冷卻擬合、中英文一致性與命令列成功及失敗路徑。命令列測試用記憶體中的小型資料取代遠端資料集，實際讀回 HDF5 與 JSON。未執行完整 The Well 掃描、大氣場重建、放電實驗或模型訓練。
+
+發版前另在獨立環境安裝兩套分析工具。兩支命令列程式分別以 The Well 1.2.0 讀取本機合成 HDF5 資料各兩幀。磁場加倍後，磁螺旋度變為 4 倍。速度加倍後，平均渦量平方相關量（enstrophy）也變為 4 倍。兩次掃描輸出的欄位順序與幀數均符合預期。
 
 v0.9 比較表採用 [benchmarks.py](../../analysis/benchmarks.py) 的取整導電率。[敏感度計算](../../analysis/self_consistency.py) 保留中間運算精度，末位數可能不同。附錄 A 採用[光學數值積分](../../analysis/optics.py) 取代早期三視角的粗略體素估算。[重建兩版 PDF 或匯出 LaTeX](../../latex/README.md)。
 

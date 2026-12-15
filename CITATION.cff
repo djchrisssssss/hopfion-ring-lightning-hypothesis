@@ -3,6 +3,7 @@ message: "Please cite the manuscript version and Git commit you consulted. The o
 title: "Companion calculations for the Hopfion (Ring) Lightning Hypothesis"
 type: software
 version: "0.9"
+date-released: 2026-12-15
 authors:
   - family-names: Lai
     given-names: Kris
@@ -19,5 +20,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0000-2223-4826"
   year: 2026
   version: "0.9"
-  notes: "Bilingual research hypothesis, review draft. Include the Git revision."
-  url: "https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis"
+  notes: "Bilingual research hypothesis. Cite the v0.9 tag or the Git revision."
+  url: "https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9"

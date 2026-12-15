@@ -1,6 +1,6 @@
 # Verification report — Hopfion (Ring) Lightning Hypothesis
 
-**v0.9 · 2026-12-15 · review draft** · [Paper](hypothesis-en.md) · [繁體中文](../zh-TW/VERIFICATION-REPORT-zh-TW.md)
+**v0.9 · 2026-12-15 · GitHub release** · [Paper](hypothesis-en.md) · [繁體中文](../zh-TW/VERIFICATION-REPORT-zh-TW.md)
 
 The calculations constrain a model. They supply no direct observation of a magnetic Hopfion in air. The manuscript retains the linked-core hypothesis as a candidate during formation. A fluid vortex and sustained driving provide competing explanations.
 
@@ -17,6 +17,8 @@ The calculations constrain a model. They supply no direct observation of a magne
 ## Reproduction
 
 Follow the [root instructions](../../README.md). Run `python scripts/verify.py` with the pinned Python 3.12 dependencies. It runs the original sensitivity and voxel scripts, the SI benchmarks and the offline tests with warnings treated as errors. The tests exercise the cylindrical projection, analytic field modes, morphology controls, cooling fits, bilingual parity and synthetic CLI success and failure paths. The CLI tests substitute a small in-memory dataset and read the actual HDF5 and JSON outputs. No full The Well scan, atmospheric reconstruction, discharge experiment or trained model is included.
+
+For the release check we also installed both packages in a separate environment. The Well 1.2.0 read two synthetic HDF5 frames per CLI. Doubling the magnetic field quadrupled the magnetic helicity and doubling the velocity quadrupled the mean enstrophy. Both scans exported the expected channel order and frame counts. These checks used local files.
 
 The v0.9 comparison tables use rounded conductivities from [benchmarks.py](../../analysis/benchmarks.py). The older [sensitivity calculation](../../analysis/self_consistency.py) retains intermediate precision, so its last digit can differ. The [optical quadrature](../../analysis/optics.py) replaces the coarse three-view voxel estimates in Appendix A. [Build both PDFs or export LaTeX](../../latex/README.md).
 

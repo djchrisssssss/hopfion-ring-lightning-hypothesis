@@ -1,4 +1,4 @@
-[English](README.md) · **v0.9** · 2026-12-15 · 待審研究稿
+[English](README.md) · **v0.9** · 2026-12-15 · [GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9) · 未經同儕審查
 
 # Hopfion 環閃電假說：形成時限與觀測檢驗
 
@@ -42,7 +42,7 @@ python analysis/figures.py
 
 ## 版本與引用
 
-- **v0.9**　請依 [CITATION.cff](CITATION.cff) 引用並註明 Git 版本。本稿尚無新 DOI，歡迎提出修正或反證。
+- **v0.9**　請依 [CITATION.cff](CITATION.cff) 引用並註明 Git 版本。下方 Zenodo DOI 對應舊版。歡迎提出修正或反證。
 - **v0.8**　[物理修正與 v0.7 歷史檢查表](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/zh-TW/VERIFICATION-REPORT-zh-TW.md)。早期 52 項檢查未發現量綱、正規化與動力學問題。
 - **v0.7**　[舊版典藏](https://doi.org/10.5281/zenodo.17510337)
 

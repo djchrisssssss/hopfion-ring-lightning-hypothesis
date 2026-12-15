@@ -1,4 +1,4 @@
-[繁體中文](README-zh-TW.md) · **v0.9** · 2026-12-15 · Research draft
+[繁體中文](README-zh-TW.md) · **v0.9** · 2026-12-15 · [GitHub release](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9) · Not peer reviewed
 
 # Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests
 
@@ -42,7 +42,7 @@ The [PDF and editable LaTeX build](latex/README.md) needs Tectonic and a Traditi
 
 ## Versions and citation
 
-- **v0.9** — cite the Git revision with [CITATION.cff](CITATION.cff). This draft has no newly assigned DOI. Corrections and attempts to falsify the hypothesis are welcome.
+- **v0.9** — cite the Git revision with [CITATION.cff](CITATION.cff). The Zenodo DOI below refers to the earlier edition. Corrections and attempts to falsify the hypothesis are welcome.
 - **v0.8** — [physics corrections and the historical v0.7 checklist](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/en/VERIFICATION-REPORT.md). The earlier 52 checks missed errors in dimensions, normalization and dynamics.
 - **v0.7** — [archived edition only](https://doi.org/10.5281/zenodo.17510337)
 

@@ -141,7 +141,7 @@ def render(source, directory, lang):
         if node.type == "link" and "://" not in node.attrs["href"]:
             path = (source.parent / node.attrs["href"]).resolve().relative_to(ROOT)
             kind = "tree" if (ROOT / path).is_dir() else "blob"
-            node.attrs["href"] = f"{REPO}/{kind}/main/{path.as_posix()}"
+            node.attrs["href"] = f"{REPO}/{kind}/v0.9/{path.as_posix()}"
     nodes = iter(tree.children)
     title = next(nodes).children[0].content
     main, _, subtitle = title.partition(" — ")

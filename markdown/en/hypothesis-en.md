@@ -9,8 +9,8 @@ At 4,200 K, with conductivity 7.2 S/m and gradient scale 0.10 m, magnetic diffus
 ## Metadata
 
 - **Author** — Kris Lai · Scallop Labs · [ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826)
-- **Version** — v0.9 · 2026-12-15 · research hypothesis under review · first draft 2025-10-30 · CC BY 4.0
-- **Archive** — [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337) contains an earlier text. For this draft cite its Git revision.
+- **Version** — v0.9 · 2026-12-15 · research hypothesis · not peer reviewed · first draft 2025-10-30 · CC BY 4.0
+- **Archive** — [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337) contains an earlier text. Cite this edition using its Git tag.
 - **Disclosure** — AI-assisted drafting and review. The [project notes](../../README.md) list the tools and the [verification report](VERIFICATION-REPORT.md) defines the checks.
 
 ## Chapter 1 — The ring behind a round image
@@ -168,7 +168,7 @@ Joule heating converts magnetic energy into heat. Counting it again as energy le
 
 The first 3 conductivities are rounded sensitivity inputs from the approximate independent-species Saha calculation in [self_consistency.py](../../analysis/self_consistency.py). It assumes 3% NO, 1 ppm Na and a 10⁻¹⁹ m² electron–neutral cross-section. It omits a common electron balance, detailed chemistry and nonequilibrium kinetics. The last 2 inputs are order-of-magnitude scenarios motivated by equilibrium transport data [42]. Digits are retained for reproducibility. A fully ionized Spitzer scaling [43] cannot be extrapolated directly to weakly ionized air.
 
-For 5 s the crude diffusion scale requires σ ≈ 3.98 × 10⁸ S/m. Keep this field estimate separate from energy decay. For a single freely decaying mode with wavenumber k, field amplitude decays as exp(−η_m k²t) and energy twice as fast in the exponent. For a sphere of radius 0.125 m, taking k times radius equal to π or 4.493 as illustrative mode choices yields 5 s energy requirements of about 5 × 10⁹ or 10¹⁰ S/m. Those boundary conditions are illustrative. At v = 300 m/s, Rm ≈ 2.71 × 10⁻⁴ for the reference state and 0.377 at the largest tabulated conductivity. Both depend on the velocity selected.
+For 5 s the crude diffusion scale requires σ ≈ 3.98 × 10⁸ S/m. Field amplitude and magnetic energy have different decay times. For a single freely decaying mode with wavenumber k, field amplitude decays as exp(−η_m k²t) and energy twice as fast in the exponent. For a sphere of radius 0.125 m, taking k times radius equal to π or 4.493 as illustrative mode choices yields 5 s energy requirements of about 5 × 10⁹ or 10¹⁰ S/m. Those boundary conditions are illustrative. At v = 300 m/s, Rm ≈ 2.71 × 10⁻⁴ for the reference state and 0.377 at the largest tabulated conductivity. Both depend on the velocity selected.
 
 ### 8A.2 Energy and buoyancy
 
