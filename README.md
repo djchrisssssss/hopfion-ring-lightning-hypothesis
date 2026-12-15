@@ -89,11 +89,12 @@ This hypothesis was co-created with the assistance of AI models and tools:
 - [GPT-5](https://openai.com/) (OpenAI) — Theoretical Review & Structural Integration
 - [Claude Opus 4](https://anthropic.com/) (Anthropic) — Document Migration & Formatting
 - [Claude Opus 5.5](https://anthropic.com/) (Anthropic) — v0.8 Physics Re-audit, Corrections & Quantitative Checks
+- [Claude Sonnet 5.5](https://anthropic.com/) (Anthropic) — v0.9.1 Affiliation Correction, Zenodo Archiving & Citation Synchronization
 
 **Tools:**
 - [OpenAI Codex](https://openai.com/codex/) — v0.9 manuscript revision, numerical checks, software corrections and typesetting
 - [OpenClaw](https://github.com/openclaw/openclaw) — AI gateway & agent runtime
-- [Claude Code](https://claude.ai/claude-code) — Anthropic's agentic coding tool
+- [Claude Code](https://claude.ai/claude-code) — Anthropic's agentic coding tool; used for the v0.9.1 release, rebuild of the PDFs and Zenodo deposit
 
 ---
 
