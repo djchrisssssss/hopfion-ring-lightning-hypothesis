@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218839.svg)](https://doi.org/10.5281/zenodo.25218839)
 
-**Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [kriss@scallop.io](mailto:kriss@scallop.io)
+**Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [k@aomilabs.com](mailto:k@aomilabs.com)
 
 部分球狀閃電事件的起點，會不會是一個磁通彼此鏈結的渦環？Hopfion 假說提出，磁鏈結、氣體環流與發光的先後順序，有機會區分短暫磁核與純流體渦環。
 
