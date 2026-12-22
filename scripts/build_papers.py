@@ -50,7 +50,8 @@ def text(s):
             parts.append("$" + math_token(token) + "$")
         start = match.end()
     rendered = ("".join(parts) + s[start:].translate(ESC)).replace("$$", "")
-    return rendered.replace("∇$ × ", "∇$~×~")
+    # xeCJK drops an ordinary space after a closing quotation mark.
+    return rendered.replace("∇$ × ", "∇$~×~").replace("” ", "”\\ ")
 
 
 def equations(source):
@@ -142,7 +143,7 @@ def render(source, directory, lang):
         if node.type == "link" and "://" not in node.attrs["href"]:
             path = (source.parent / node.attrs["href"]).resolve().relative_to(ROOT)
             kind = "tree" if (ROOT / path).is_dir() else "blob"
-            node.attrs["href"] = f"{REPO}/{kind}/v0.9.2/{path.as_posix()}"
+            node.attrs["href"] = f"{REPO}/{kind}/v0.9.3/{path.as_posix()}"
     nodes = iter(tree.children)
     title = next(nodes).children[0].content
     main, _, subtitle = title.partition(" — ")

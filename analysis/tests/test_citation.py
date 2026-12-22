@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION_DOI = "10.5281/zenodo.25513593"
+VERSION_DOI = "10.5281/zenodo.25522537"
 CONCEPT_DOI = "10.5281/zenodo.17510336"
 V07_DOI = "10.5281/zenodo.17510337"
 ORCID = "0009-0000-2223-4826"
@@ -16,7 +16,7 @@ FILES = [ROOT / "README.md", ROOT / "README-zh-TW.md", ROOT / "CITATION.cff",
 def test_cff_preferred_citation():
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text())
     pref = cff["preferred-citation"]
-    assert pref["doi"] == VERSION_DOI and pref["version"] == "0.9.2"
+    assert pref["doi"] == VERSION_DOI and pref["version"] == "0.9.3"
     assert pref["url"] == f"https://doi.org/{VERSION_DOI}"
     assert "doi" not in cff, "the paper DOI must not be labelled as the software DOI"
     assert CONCEPT_DOI not in pref["doi"] and V07_DOI not in pref["doi"]
@@ -39,7 +39,7 @@ def test_dois_agree_across_files():
 def test_v07_doi_is_never_the_current_edition():
     for path in FILES[:2]:
         for line in path.read_text().splitlines():
-            if V07_DOI in line and "v0.9.2" in line.lower() and "|" not in line:
+            if V07_DOI in line and "v0.9.3" in line.lower() and "|" not in line:
                 raise AssertionError((path, line))
 
 
@@ -51,7 +51,7 @@ def test_bibtex_in_readmes_is_consistent():
         entry = match.group(1)
         assert entry.count("{") == entry.count("}")
         fields = dict(re.findall(r"^\s*(\w+)\s*=\s*\{(.*)\},?$", entry, re.M))
-        assert fields["doi"] == VERSION_DOI and fields["version"] == "0.9.2"
+        assert fields["doi"] == VERSION_DOI and fields["version"] == "0.9.3"
         assert fields["author"] == "Lai, Kris" and fields["year"] == "2026"
         entries.append(entry)
     assert entries[0] == entries[1]
