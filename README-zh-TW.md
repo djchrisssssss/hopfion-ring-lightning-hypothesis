@@ -1,8 +1,8 @@
-[English](README.md) · **v0.9.1** · 2026-12-15 · [GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1) · 未經同儕審查
+[English](README.md) · **v0.9.2** · 2026-12-22 · [GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.2) · 未經同儕審查
 
 # Hopfion 環閃電假說：形成時限與觀測檢驗
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218839.svg)](https://doi.org/10.5281/zenodo.25218839)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25513593.svg)](https://doi.org/10.5281/zenodo.25513593)
 
 **Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [k@aomilabs.com](mailto:k@aomilabs.com)
 
@@ -44,37 +44,38 @@ python analysis/figures.py
 
 ## 如何引用
 
-引用特定研究結果時，請使用 v0.9.1 的版本 DOI。引用整個持續發展的研究專案時，可使用概念 DOI，它永遠指向最新版本。只有在談到舊版文字時才引用 v0.7。
+引用特定研究結果時，請使用 v0.9.2 的版本 DOI。引用整個持續發展的研究專案時，可使用概念 DOI，它永遠指向最新版本。只有在談到舊版文字時才引用 v0.7。
 
-> Lai, K. (2026). *Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests*（Hopfion 環閃電假說：形成時限與觀測檢驗）(Version 0.9.1) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25218839
+> Lai, K. (2026). *Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests*（Hopfion 環閃電假說：形成時限與觀測檢驗）(Version 0.9.2) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25513593
 
 ```bibtex
 @misc{lai2026hopfion,
   author    = {Lai, Kris},
   title     = {Hopfion (Ring) Lightning Hypothesis --- Formation Timescales and Observational Tests},
   year      = {2026},
-  version   = {0.9.1},
+  version   = {0.9.2},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25218839},
-  url       = {https://doi.org/10.5281/zenodo.25218839},
+  doi       = {10.5281/zenodo.25513593},
+  url       = {https://doi.org/10.5281/zenodo.25513593},
   note      = {Preprint, not peer reviewed}
 }
 ```
 
 | 項目 | 連結 |
 |---|---|
-| v0.9.1 版本 DOI | [10.5281/zenodo.25218839](https://doi.org/10.5281/zenodo.25218839) |
+| v0.9.2 版本 DOI | [10.5281/zenodo.25513593](https://doi.org/10.5281/zenodo.25513593) |
 | 全部版本（概念 DOI） | [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336) |
 | v0.7 歷史 DOI | [10.5281/zenodo.17510337](https://doi.org/10.5281/zenodo.17510337) |
-| Zenodo 紀錄 | [https://zenodo.org/records/25218839](https://zenodo.org/records/25218839) |
-| GitHub 發布版 | [v0.9.1](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1) |
+| Zenodo 紀錄 | [https://zenodo.org/records/25513593](https://zenodo.org/records/25513593) |
+| GitHub 發布版 | [v0.9.2](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.2) |
 | 作者 | Kris Lai，Aomi Labs，[ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826) |
 | 授權 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-典藏的 PDF 與 LaTeX 壓縮檔即 GitHub v0.9.1 發布版的檔案，與 Zenodo 典藏逐位元相同，檔案內不印 DOI。DOI 與引用資料以 Zenodo 和 [CITATION.cff](CITATION.cff) 為準。本文尚未經同儕審查。
+典藏的 PDF 與 LaTeX 壓縮檔即 GitHub v0.9.2 發布版的檔案，與 Zenodo 典藏逐位元相同，PDF 內印有版本 DOI。引用資料另見 Zenodo 和 [CITATION.cff](CITATION.cff)。本文尚未經同儕審查。
 
 ## 版本歷史
 
+- **v0.9.2**　新增 16 筆文獻、與既有模型及壽命估計的比較，並標明各比較文獻的證據等級。方程、時間尺度與投影結果與 v0.9.1 相同。[Zenodo](https://zenodo.org/records/25513593) · [GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.2)。
 - **v0.9.1**　僅更正作者所屬單位為 Aomi Labs，研究內容與 v0.9 相同。[Zenodo](https://zenodo.org/records/25218839) · [GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1)。
 - **v0.9**　[僅 GitHub 發布版](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9)，未曾存入 Zenodo。歡迎提出修正或反證。
 - **v0.8**　[物理修正與 v0.7 歷史檢查表](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/zh-TW/VERIFICATION-REPORT-zh-TW.md)。早期 52 項檢查未發現量綱、正規化與動力學問題。
@@ -90,11 +91,12 @@ python analysis/figures.py
 - [Claude Opus 4](https://anthropic.com/)（Anthropic）— 文件搬運與格式化
 - [Claude Opus 5.5](https://anthropic.com/)（Anthropic）— v0.8 物理重新審查、修正與定量檢驗
 - [Claude Sonnet 5.5](https://anthropic.com/)（Anthropic）— v0.9.1 單位更正、Zenodo 典藏與引用同步
+- [Claude Opus 5.6](https://anthropic.com/)（Anthropic）— v0.9.2 文獻核對、先行研究比較與發布準備
 
 **工具：**
 - [OpenAI Codex](https://openai.com/codex/) — v0.9 論文修訂、數值檢查、程式修正與排版
 - [OpenClaw](https://github.com/openclaw/openclaw) — AI 閘道器與代理人執行環境
-- [Claude Code](https://claude.ai/claude-code) — Anthropic 的代理人編程工具；用於 v0.9.1 發布、PDF 重建與 Zenodo 典藏
+- [Claude Code](https://claude.ai/claude-code) — Anthropic 的代理人編程工具；用於 v0.9.1 與 v0.9.2 發布、PDF 建置與 Zenodo 典藏
 
 ---
 

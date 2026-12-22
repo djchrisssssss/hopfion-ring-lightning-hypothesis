@@ -110,6 +110,7 @@ def table(node):
                          for indices, widths in [([0, 1, 2, 3], [19, 29, 26, 26]),
                                                  ([0, 4, 5], [19, 37, 44])])
     widths = {2: [34, 66], 3: [30, 30, 40], 4: [22, 26, 23, 29],
+              5: [19, 19, 22, 18, 22],
               6: [7, 14, 28, 14, 15, 22]}[n]
     if rows[0][0] in ("Quantity", "物理量", "項目") and n == 3:
         widths = [29, 26, 45]
@@ -141,7 +142,7 @@ def render(source, directory, lang):
         if node.type == "link" and "://" not in node.attrs["href"]:
             path = (source.parent / node.attrs["href"]).resolve().relative_to(ROOT)
             kind = "tree" if (ROOT / path).is_dir() else "blob"
-            node.attrs["href"] = f"{REPO}/{kind}/v0.9/{path.as_posix()}"
+            node.attrs["href"] = f"{REPO}/{kind}/v0.9.2/{path.as_posix()}"
     nodes = iter(tree.children)
     title = next(nodes).children[0].content
     main, _, subtitle = title.partition(" — ")
@@ -214,7 +215,7 @@ def build(directory, tex_only):
             print(tex)
             continue
         subprocess.run(["tectonic", "-Z", "deterministic-mode", "--keep-logs", tex.name], cwd=directory, check=True,
-                       env={**os.environ, "SOURCE_DATE_EPOCH": "1797292800"})
+                       env={**os.environ, "SOURCE_DATE_EPOCH": "1797897600"})
         log = tex.with_suffix(".log").read_text(encoding="utf-8")
         if "Missing character:" in log:
             raise ValueError(f"Missing glyphs in {lang}")

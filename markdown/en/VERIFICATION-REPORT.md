@@ -1,6 +1,6 @@
 # Verification report — Hopfion (Ring) Lightning Hypothesis
 
-**v0.9.1 · 2026-12-15 · GitHub release** · [Paper](hypothesis-en.md) · [繁體中文](../zh-TW/VERIFICATION-REPORT-zh-TW.md)
+**v0.9.2 · 2026-12-22 · GitHub release** · [Paper](hypothesis-en.md) · [繁體中文](../zh-TW/VERIFICATION-REPORT-zh-TW.md)
 
 The calculations constrain a model. They supply no direct observation of a magnetic Hopfion in air. The manuscript retains the linked-core hypothesis as a candidate during formation. A fluid vortex and sustained driving provide competing explanations.
 
@@ -22,7 +22,25 @@ For the release check we also installed both packages in a separate environment.
 
 The v0.9 comparison tables use rounded conductivities from [benchmarks.py](../../analysis/benchmarks.py). The older [sensitivity calculation](../../analysis/self_consistency.py) retains intermediate precision, so its last digit can differ. The [optical quadrature](../../analysis/optics.py) replaces the coarse three-view voxel estimates in Appendix A. [Build both PDFs or export LaTeX](../../latex/README.md).
 
-All 59 numbered entries agree between languages. The 55 listed DOIs returned matching Crossref identifiers on 2026-12-15. Entries [4], [26], [43] and [47] have no DOI listed. Metadata matching does not verify the full text of every reference. The [historical v0.7 checklist and v0.8 corrections](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/en/VERIFICATION-REPORT.md) remain available for comparison.
+All 75 numbered entries agree between languages. Of the 70 listed DOIs, the 55 in the v0.9.1 release returned matching Crossref identifiers on 2026-12-15. The 15 added in v0.9.2 were resolved on 2026-12-22, and their titles, first authors, years, volumes and pages matched Crossref. Entries [4], [26], [43], [47] and [65] have no DOI listed. We checked [65] against the scan on the JETP site. Metadata matching does not verify the full text of every reference. The [historical v0.7 checklist and v0.8 corrections](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/blob/29a96378eb11c2a762ce41d2fd8d1ab40c8f8dbe/markdown/en/VERIFICATION-REPORT.md) remain available for comparison.
+
+## Evidence behind the prior-work comparison
+
+The comparison was added in v0.9.2 and checked on 2026-12-22. Full text means that we read the passages on ball lightning, geometry and lifetime. It does not mean a page-by-page review.
+
+| Level | References | Use in the manuscript |
+|---|---|---|
+| Full text | [11], [12], [60], [61], [62], [65], [67], [68], [71], [72], [73], [74] | Statements on geometry, linkage and lifetime |
+| Abstract only | [13], [48], [49], [50], [56], [63], [64], [66], [69], [70], [75] | Limited to what the abstract supports |
+| Bibliographic record only | [10] | Its linked magnetic lines are described by the same authors in [11] |
+| Not reread for v0.9.2 | [8], [9], [26], [27], [47] | Existing citations retained |
+
+We read arXiv versions of [60], [61], [71], [72], [73] and [74], which can differ from the journal text. For [74] we also checked the journal abstract.
+
+- The passages we read contain no comparison of formation with loss at one reference state, no viewing-angle fractions for a blurred ring and no test based on the order of linkage, circulation and light. This is not proof that no precedent exists.
+- We could not read the objections in Garrett (2001) or the full texts of Tsui [13, 63]. The conductivity and temperature assumed by Tsui remain unverified.
+- Searches for Chinese and Russian vortex-ring models found no entry that we could verify. Those literatures remain poorly covered.
+- The 1.26 × 10⁻⁴ s diffusion time compared with [12] is the existing 10⁴ S/m row of the §8A.1 table. No timescale or projection calculation was changed.
 
 ## Migration to the 0.2.0 analysis packages
 
