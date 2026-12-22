@@ -9,8 +9,8 @@ At 4,200 K, with conductivity 7.2 S/m and gradient scale 0.10 m, magnetic diffus
 ## Metadata
 
 - **Author** — Kris Lai · Aomi Labs · [ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826)
-- **Version** — v0.9.2 · 2026-12-22 · research hypothesis · not peer reviewed · first draft 2025-10-30 · CC BY 4.0
-- **Archive** — Zenodo v0.9.2 [10.5281/zenodo.25513593](https://doi.org/10.5281/zenodo.25513593) (all versions: [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336)). The earlier text is [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337).
+- **Version** — v0.9.3 · 2026-12-22 · research hypothesis · not peer reviewed · first draft 2025-10-30 · CC BY 4.0
+- **Archive** — Zenodo v0.9.3 [10.5281/zenodo.25522537](https://doi.org/10.5281/zenodo.25522537) (all versions: [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336)). The earlier text is [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337).
 - **Disclosure** — AI-assisted drafting and review. The [project notes](../../README.md) list the tools and the [verification report](VERIFICATION-REPORT.md) defines the checks.
 
 ## Chapter 1 — The ring behind a round image
@@ -103,7 +103,7 @@ A field test should trace a family of lines from distributed seeds in a reconstr
 
 ## Chapter 6 — A proposed formation sequence
 
-A lightning return stroke [41] supplies currents and strong gradients. We hypothesize that a nonplanar channel or interacting branches inject linked flux into a compact volume. Reconnection could detach it. Photographs of ultrahigh-voltage discharges show closed current loops, which their authors proposed as possible precursors of ball lightning [75]. A closed loop does not by itself establish linked flux. If helicity changes slowly compared with energy relaxation, a Taylor-like state with ∇ × B = αB may be approached [23, 24, 38]. Each step requires evidence. This sequence has yet to be observed in a natural event. A route without an identified discharge requires its own source and rate estimate.
+A lightning return stroke [41] supplies currents and strong gradients. We hypothesize that a nonplanar channel or interacting branches inject linked flux into a compact volume. Reconnection could detach it. Photographs of ultrahigh-voltage discharges show closed current loops, which their authors proposed as possible precursors of ball lightning [75]. A closed loop does not by itself establish linked flux. Vlasov [77] described a related route in which a spark discharge forms a vortex ring that traps the discharge's magnetic field. That field is purely toroidal, so its lines are not linked with one another. If helicity changes slowly compared with energy relaxation, a Taylor-like state with ∇ × B = αB may be approached [23, 24, 38]. Each step requires evidence. This sequence has yet to be observed in a natural event. A route without an identified discharge requires its own source and rate estimate.
 
 ### 6A Helicity supply
 
@@ -175,6 +175,8 @@ For 5 s the crude diffusion scale requires σ ≈ 3.98 × 10⁸ S/m. Field ampli
 Earlier work recognized the loss problem. Shafranov [65] estimated that the current in a pressure-confined ring of minor radius about 1 cm would die away in about 10 µs without an external source to sustain it. Finkelstein and Rubinstein [64] argued that a self-field able to insulate the plasma from air would lose its energy to ohmic heat in the air boundary much faster than reported lifetimes. They inferred an external energy supply if the reported energies and times are accepted. Rañada et al. [12] took σ of order 10⁴ S/m in streamers at 15,500–18,000 K. They obtained a magnetic diffusivity of about 80 m²/s and stated that diffusion alone would destroy the streamers too quickly. The same conductivity in the last row of our table gives 1.26 × 10⁻⁴ s over 0.10 m.
 
 To reconcile this estimate with seconds, Rañada et al. argued that cold air between the streamers must be heated before current can spread, which delays helicity loss by several orders of magnitude. Insulating air can impede spreading, but it does not remove resistance inside a streamer. The proposed delay needs a resistive current-loop calculation. Their lifetimes of about 2.5, 10 and 22 s, for effective fields of 1, 2 and 3 T, are the times for radiated power to fall from 100 to 90 W during expansion at nearly conserved helicity. They are not resistive decay times. The later review [62] also relies on low resistivity and nearly conserved helicity.
+
+Garrett [76] had raised two objections to the earlier filament model [11]. He estimated that a filament of radius 50 µm carrying about 10⁵ A would pinch or kink in about 10⁻¹¹ s. He also argued that the proof of helicity conservation does not carry over to thin filaments, because most of the helicity then lies in nonconducting air. The force-free version [12] answers the pinch by requiring a vanishing Lorentz force. That condition alone does not settle the second objection.
 
 Tsui [13] proposed that a helicity-constrained field decays through successive force-free states whose time constants could add up to many seconds. The abstract gives no temperature or conductivity to compare with our reference state. Remaining force-free does not by itself prolong decay. With uniform σ and fixed k, a linear force-free field follows the exponential above. A longer lifetime requires a stated change in scale, conductivity or drive.
 
@@ -252,7 +254,7 @@ The Hopfion hypothesis makes its strongest distinctive claim about the organizat
 
 **Force-free fields and equilibria.** Finkelstein and Rubinstein tested a self-confined plasmoid against energy and lifetime constraints [64]. Tsui modeled ball lightning with a spherical force-free field [13, 63]. Wu and Chen [69] and Kaiser and Lortz [70] studied plasma balls confined by the atmosphere. Helicity or force-free structure alone does not show that separate flux tubes are linked.
 
-**Rings and vortex rings.** Shafranov analyzed a current-carrying MHD ring and used fluid vortices as a mathematical analogy [65]. Wooding proposed a plasma vortex ring [66]. Johnson placed most of the energy in a toroidal magnetic field [48]. Seward compared ball lightning with spinning plasma toroids and attributed a spherical appearance to spin [50, 67]. Funaro proposed rotating electromagnetic waves in toroidal regions, including forms that look spherical while retaining ring topology [68]. Keul reported toroidal observations [47].
+**Rings and vortex rings.** Shafranov analyzed a current-carrying MHD ring and used fluid vortices as a mathematical analogy [65]. Wooding proposed a plasma vortex ring [66]. Vlasov calculated a vortex ring that traps the field of a spark discharge, with the current carried by relativistic electrons [77]. Johnson placed most of the energy in a toroidal magnetic field [48]. Seward compared ball lightning with spinning plasma toroids and attributed a spherical appearance to spin [50, 67]. Funaro proposed rotating electromagnetic waves in toroidal regions, including forms that look spherical while retaining ring topology [68]. Keul reported toroidal observations [47].
 
 **Laboratory discharges and electromagnetic knots.** Alexeff and Rader photographed closed current loops in high-voltage discharges [75]. Koloc reported artificial luminous plasmoids lasting a few to many tens of milliseconds [49]. Zhao et al. observed a luminous sphere develop into a vortex ring [56]. Cameron suggested using antennas to ionize air in unusual geometries and revisit the knot hypothesis [71]. A later antenna design to generate such fields remains a numerical proposal [72].
 
@@ -267,6 +269,7 @@ Ring formation, magnetic linkage and sustained light are separate claims. Eviden
 | Finkelstein and Rubinstein [64] | Plasmoid, then a glow discharge | Ohmic loss faster than reported lifetimes | Energy supply of C | Linkage test and a transient alternative |
 | Shafranov [65] | Thin ring with helical current | Current decay of about 10 µs at 1 cm | Undriven magnetic ring, linkage not claimed | Formation time and projection |
 | Wooding [66] | Plasma vortex ring | Not assessed here | A | Magnetic and flow histories tested separately |
+| Vlasov [77] | Vortex ring with a trapped toroidal field, lines not linked | About 2 s for the current layer and 4 s for the ring in one calculated example | Undriven magnetic ring, linkage not claimed | Resistive loss in weakly ionized air |
 | Johnson [48] | Toroidal magnetic field | Lost charges replaced by a field–current interaction | Undriven magnetic ring, linkage not claimed | Independent tests of linkage and power |
 | Koloc [49] | Spheromak-like plasmoids | Reported a few to many tens of milliseconds | Undriven magnetic plasmoid, no direct match | Separate magnetic and optical histories |
 | Seward [50, 67] | Spinning hollow toroid | More than 200 ms reported at reduced pressure | Undriven magnetic ring, linkage not claimed | Axis ratios for a ring of fixed shape |
@@ -276,7 +279,7 @@ Ring formation, magnetic linkage and sustained light are separate claims. Eviden
 
 Several of these comparisons rest on abstracts. The [verification report](VERIFICATION-REPORT.md) lists which sources were read in full text.
 
-**Contribution of this work.** Magnetic knots, force-free plasmoids, plasma rings and the rapid resistive loss of their fields all predate this proposal. We compare formation and loss times at one reference state, quantify the projection of an optically thin ring, and propose an observation protocol that separates three models by the order of linkage, circulation and light.
+**Contribution of this work.** Magnetic knots, force-free plasmoids, plasma rings, vortex rings that trap discharge fields and the rapid resistive loss of their fields all predate this proposal. We compare formation and loss times at one reference state, quantify the projection of an optically thin ring, and propose an observation protocol that separates three models by the order of linkage, circulation and light.
 
 | Other model or analogue | Mechanism or observation | Comparison needed |
 |---|---|---|
@@ -517,3 +520,9 @@ A physical emitting envelope, detector saturation, optical blur and viewing sele
 [74] Bode, B. (2026). Totally tangential C-links and electromagnetic knots. *Topology and its Applications* 384, 109803. DOI: [10.1016/j.topol.2026.109803](https://doi.org/10.1016/j.topol.2026.109803)
 
 [75] Alexeff, I. & Rader, M. (1995). Possible precursors of ball lightning – observation of closed loops in high-voltage discharges. *Fusion Technology* 27, 271–273. DOI: [10.13182/FST95-A30389](https://doi.org/10.13182/FST95-A30389)
+
+### Added in v0.9.3
+
+[76] Garrett, A.J.M. (2001). Comment on "A model of ball lightning as a magnetic knot with linked streamers" by A. F. Rañada et al. *J. Geophys. Res. Atmos.* 106, 2977. DOI: [10.1029/2000JD900233](https://doi.org/10.1029/2000JD900233)
+
+[77] Vlasov, A.N. (1990). Possible formation of a toroidal current layer during a spark discharge. *Sov. Phys. JETP* 70, 259–262. Russian original: *Zh. Eksp. Teor. Fiz.* 97, 468–475. JETP: [e_070_02_0259](https://jetp.ras.ru/cgi-bin/dn/e_070_02_0259.pdf)

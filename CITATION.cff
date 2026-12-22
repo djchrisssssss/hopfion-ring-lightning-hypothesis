@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "To cite the paper, use the preferred citation (v0.9.2 version DOI 10.5281/zenodo.25513593). To cite the companion calculations, cite this repository at the Git commit you used. The v0.7 DOI 10.5281/zenodo.17510337 identifies the earlier archived edition."
+message: "To cite the paper, use the preferred citation (v0.9.3 version DOI 10.5281/zenodo.25522537). To cite the companion calculations, cite this repository at the Git commit you used. The v0.7 DOI 10.5281/zenodo.17510337 identifies the earlier archived edition."
 title: "Companion calculations for the Hopfion (Ring) Lightning Hypothesis"
 type: software
-version: "0.9.2"
+version: "0.9.3"
 date-released: 2026-12-22
 authors:
   - family-names: Lai
@@ -22,10 +22,10 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0000-2223-4826"
   year: 2026
   date-published: 2026-12-22
-  version: "0.9.2"
+  version: "0.9.3"
   publisher:
     name: Zenodo
-  doi: "10.5281/zenodo.25513593"
-  url: "https://doi.org/10.5281/zenodo.25513593"
+  doi: "10.5281/zenodo.25522537"
+  url: "https://doi.org/10.5281/zenodo.25522537"
   license: CC-BY-4.0
-  notes: "Bilingual research hypothesis, not peer reviewed. Version DOI for v0.9.2; the concept DOI for all versions is 10.5281/zenodo.17510336."
+  notes: "Bilingual research hypothesis, not peer reviewed. Version DOI for v0.9.3; the concept DOI for all versions is 10.5281/zenodo.17510336."

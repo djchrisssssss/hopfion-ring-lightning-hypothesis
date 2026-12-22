@@ -1,8 +1,8 @@
-[繁體中文](README-zh-TW.md) · **v0.9.2** · 2026-12-22 · [GitHub release](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.2) · Not peer reviewed
+[繁體中文](README-zh-TW.md) · **v0.9.3** · 2026-12-22 · [GitHub release](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.3) · Not peer reviewed
 
 # Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25513593.svg)](https://doi.org/10.5281/zenodo.25513593)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25522537.svg)](https://doi.org/10.5281/zenodo.25522537)
 
 **Kris Lai** · Aomi Labs · [ORCID](https://orcid.org/0009-0000-2223-4826) · [k@aomilabs.com](mailto:k@aomilabs.com)
 
@@ -44,37 +44,38 @@ The [PDF and editable LaTeX build](latex/README.md) needs Tectonic and a Traditi
 
 ## Cite this work
 
-Cite a specific result with the v0.9.2 version DOI. Cite the whole evolving project with the concept DOI, which always resolves to the latest version. Cite v0.7 only when you refer to that historical text.
+Cite a specific result with the v0.9.3 version DOI. Cite the whole evolving project with the concept DOI, which always resolves to the latest version. Cite v0.7 only when you refer to that historical text.
 
-> Lai, K. (2026). *Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests* (Version 0.9.2) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25513593
+> Lai, K. (2026). *Hopfion (Ring) Lightning Hypothesis — Formation Timescales and Observational Tests* (Version 0.9.3) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25522537
 
 ```bibtex
 @misc{lai2026hopfion,
   author    = {Lai, Kris},
   title     = {Hopfion (Ring) Lightning Hypothesis --- Formation Timescales and Observational Tests},
   year      = {2026},
-  version   = {0.9.2},
+  version   = {0.9.3},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25513593},
-  url       = {https://doi.org/10.5281/zenodo.25513593},
+  doi       = {10.5281/zenodo.25522537},
+  url       = {https://doi.org/10.5281/zenodo.25522537},
   note      = {Preprint, not peer reviewed}
 }
 ```
 
 | Item | Link |
 |---|---|
-| v0.9.2 version DOI | [10.5281/zenodo.25513593](https://doi.org/10.5281/zenodo.25513593) |
+| v0.9.3 version DOI | [10.5281/zenodo.25522537](https://doi.org/10.5281/zenodo.25522537) |
 | All versions (concept DOI) | [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336) |
 | v0.7 historical DOI | [10.5281/zenodo.17510337](https://doi.org/10.5281/zenodo.17510337) |
-| Zenodo record | [https://zenodo.org/records/25513593](https://zenodo.org/records/25513593) |
-| GitHub release | [v0.9.2](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.2) |
+| Zenodo record | [https://zenodo.org/records/25522537](https://zenodo.org/records/25522537) |
+| GitHub release | [v0.9.3](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.3) |
 | Author | Kris Lai, Aomi Labs, [ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-The archived PDFs and LaTeX archive are the files of the v0.9.2 GitHub release and are byte-identical to the Zenodo deposit. The PDFs print the version DOI. Citation data are also provided by Zenodo and [CITATION.cff](CITATION.cff). This work has not been peer reviewed.
+The archived PDFs and LaTeX archive are the files of the v0.9.3 GitHub release and are byte-identical to the Zenodo deposit. The PDFs print the version DOI. Citation data are also provided by Zenodo and [CITATION.cff](CITATION.cff). This work has not been peer reviewed.
 
 ## Version history
 
+- **v0.9.3** — adds a published objection to an earlier filament model [76] and a 1990 calculation of a vortex ring that traps a spark discharge's field [77]. The equations, timescales and projection results are unchanged from v0.9.2. [Zenodo](https://zenodo.org/records/25522537) · [GitHub release](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.3).
 - **v0.9.2** — adds 16 references, a comparison with prior models and lifetime estimates, and an evidence level for each compared source. The equations, timescales and projection results are unchanged from v0.9.1. [Zenodo](https://zenodo.org/records/25513593) · [GitHub release](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.2).
 - **v0.9.1** — corrects the author affiliation to Aomi Labs; the research content is unchanged from v0.9. [Zenodo](https://zenodo.org/records/25218839) · [GitHub release](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9.1).
 - **v0.9** — [GitHub release only](https://github.com/djchrisssssss/hopfion-ring-lightning-hypothesis/releases/tag/v0.9); it was never deposited on Zenodo. Corrections and attempts to falsify the hypothesis are welcome.
@@ -91,12 +92,12 @@ This hypothesis was co-created with the assistance of AI models and tools:
 - [Claude Opus 4](https://anthropic.com/) (Anthropic) — Document Migration & Formatting
 - [Claude Opus 5.5](https://anthropic.com/) (Anthropic) — v0.8 Physics Re-audit, Corrections & Quantitative Checks
 - [Claude Sonnet 5.5](https://anthropic.com/) (Anthropic) — v0.9.1 Affiliation Correction, Zenodo Archiving & Citation Synchronization
-- [Claude Opus 5.6](https://anthropic.com/) (Anthropic) — v0.9.2 Literature Verification, Prior-Work Comparison & Release Preparation
+- [Claude Opus 5.6](https://anthropic.com/) (Anthropic) — v0.9.2–v0.9.3 Literature Verification, Prior-Work Comparison & Release Preparation
 
 **Tools:**
 - [OpenAI Codex](https://openai.com/codex/) — v0.9 manuscript revision, numerical checks, software corrections and typesetting
 - [OpenClaw](https://github.com/openclaw/openclaw) — AI gateway & agent runtime
-- [Claude Code](https://claude.ai/claude-code) — Anthropic's agentic coding tool; used for the v0.9.1 and v0.9.2 releases, PDF builds and Zenodo deposits
+- [Claude Code](https://claude.ai/claude-code) — Anthropic's agentic coding tool; used for the v0.9.1, v0.9.2 and v0.9.3 releases, PDF builds and Zenodo deposits
 
 ---
 
