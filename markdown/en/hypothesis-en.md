@@ -9,8 +9,8 @@ At 4,200 K, with conductivity 7.2 S/m and gradient scale 0.10 m, magnetic diffus
 ## Metadata
 
 - **Author** — Kris Lai · Aomi Labs · [ORCID 0009-0000-2223-4826](https://orcid.org/0009-0000-2223-4826)
-- **Version** — v0.9.1 · 2026-12-15 · research hypothesis · not peer reviewed · first draft 2025-10-30 · CC BY 4.0
-- **Archive** — [Zenodo v0.9.1](https://doi.org/10.5281/zenodo.25218839) (all versions: [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336)). The earlier text is [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337).
+- **Version** — v0.9.2 · 2026-12-22 · research hypothesis · not peer reviewed · first draft 2025-10-30 · CC BY 4.0
+- **Archive** — Zenodo v0.9.2 [10.5281/zenodo.25513593](https://doi.org/10.5281/zenodo.25513593) (all versions: [10.5281/zenodo.17510336](https://doi.org/10.5281/zenodo.17510336)). The earlier text is [Zenodo v0.7](https://doi.org/10.5281/zenodo.17510337).
 - **Disclosure** — AI-assisted drafting and review. The [project notes](../../README.md) list the tools and the [verification report](VERIFICATION-REPORT.md) defines the checks.
 
 ## Chapter 1 — The ring behind a round image
@@ -33,7 +33,7 @@ n = (2 Re(u v*), 2 Im(u v*), |u|² − |v|²).
 
 Common phase rotations of (u, v) trace a circle at fixed n. The absolute linking number of distinct fibers is 1. The strict claim needs a continuous map with specified boundary behavior, its invariant and a demonstrated relation between its fibers and the field. A null of B makes the construction n = B/|B| singular, and field lines need not be the preimages of this direction map. We use the ideal fibration as a reference for a weaker, testable claim of a linked magnetic core.
 
-The stabilizing higher-derivative term in the Faddeev–Niemi theory [18, 39] has no counterpart in the resistive fluid equations below. We supply no nonlinear, shape-preserving soliton solution. Electromagnetic knots in vacuum [8, 9, 20] and field structures in materials [28–35] demonstrate possibilities under different equations and boundaries.
+The 1997 Faddeev–Niemi field theory [18] contains a stabilizing higher-derivative term [39] with no counterpart in the resistive fluid equations below. Later papers proposed knotted solitons in two-component plasma models and mentioned ball lightning as a possible example [60, 61]. They derive no atmospheric lifetime. The solutions in [61] carry an electric field, and its authors consider magnetohydrodynamics alone insufficient to describe them. We supply no nonlinear, shape-preserving soliton solution. Electromagnetic knots in vacuum [8, 9, 20] and field structures in materials [28–35] demonstrate possibilities under different equations and boundaries. In vacuum Bateman fields of Hopf type, closed field lines eventually leave every compact region [74]. Monochromatic knots can stay in place, but their total energy in free space diverges [71].
 
 ### 2.2 Helicity, linkage and boundaries
 
@@ -58,6 +58,8 @@ Report the reference, volume, boundary fluxes and reconstruction uncertainty. Fo
 
 For an isolated finite-energy static configuration the magnetic virial constraint [40] requires external support. In the special case of a tangential field and negligible external field, local normal stress balance gives p_in + B²/(2μ₀) ≈ p_atm. At 50 mT magnetic pressure is about 1% of atmospheric pressure. Gas pressure can balance stress without preventing mixing, expansion or loss of magnetic flux. A helicity-dependent lower bound on energy also depends on the domain [36].
 
+Atmospheric confinement has a long history in this problem. Shafranov [65] derived equilibrium conditions for a thin ring with helical current held by external gas pressure and mentioned ball lightning as a motivation. Tsui [13, 63] balanced a spherical force-free plasmoid against the atmosphere. Wu and Chen [69] instead found that a force-free configuration cannot exist in their equilibrium state. Kaiser and Lortz [70] considered equilibria whose magnetic field vanishes outside the plasma. Rañada et al. [12] assumed slow expansion, so a static equilibrium result does not directly settle their model. Any comparison must state the boundary and whether the configuration is static.
+
 ## Chapter 3 — Three competing explanations
 
 | Model | Mechanism | Expected sequence | Discriminating evidence |
@@ -66,7 +68,7 @@ For an isolated finite-energy static configuration the magnetic virial constrain
 | B · Transient Hopfion candidate | Early linked flux helps organize the gas | Linkage precedes or overlaps circulation, then fades before the glow | Early linkage and a reproducible response to changing the magnetic drive |
 | C · Driven Hopfion candidate | A source replenishes current and flux | Linked structure persists with the glow | A co-moving field, demonstrated linkage and sufficient input power |
 
-Model B is the primary research question. The alternative that an unlinked discharge simply leaves a hot vortex is a necessary control. The three models cover candidate ring mechanisms only. Chemical emission may contribute in any of them.
+Model B is the primary research question. The alternative that an unlinked discharge simply leaves a hot vortex is a necessary control. The three models cover candidate ring mechanisms only. Chemical emission may contribute in any of them. Magnetic structures that last for seconds without an external driver have been proposed before [12, 13]. We do not list them as a fourth model because none of the conductivities tabulated in §8A.1 supports such persistence at 0.10 m.
 
 ## Chapter 4 — Dynamical assumptions
 
@@ -101,7 +103,7 @@ A field test should trace a family of lines from distributed seeds in a reconstr
 
 ## Chapter 6 — A proposed formation sequence
 
-A lightning return stroke [41] supplies currents and strong gradients. We hypothesize that a nonplanar channel or interacting branches inject linked flux into a compact volume. Reconnection could detach it. If helicity changes slowly compared with energy relaxation, a Taylor-like state with ∇ × B = αB may be approached [23, 24, 38]. Each step requires evidence. This sequence has yet to be observed in a natural event. A route without an identified discharge requires its own source and rate estimate.
+A lightning return stroke [41] supplies currents and strong gradients. We hypothesize that a nonplanar channel or interacting branches inject linked flux into a compact volume. Reconnection could detach it. Photographs of ultrahigh-voltage discharges show closed current loops, which their authors proposed as possible precursors of ball lightning [75]. A closed loop does not by itself establish linked flux. If helicity changes slowly compared with energy relaxation, a Taylor-like state with ∇ × B = αB may be approached [23, 24, 38]. Each step requires evidence. This sequence has yet to be observed in a natural event. A route without an identified discharge requires its own source and rate estimate.
 
 ### 6A Helicity supply
 
@@ -170,6 +172,12 @@ The first 3 conductivities are rounded sensitivity inputs from the approximate i
 
 For 5 s the crude diffusion scale requires σ ≈ 3.98 × 10⁸ S/m. Field amplitude and magnetic energy have different decay times. For a single freely decaying mode with wavenumber k, field amplitude decays as exp(−η_m k²t) and energy twice as fast in the exponent. For a sphere of radius 0.125 m, taking k times radius equal to π or 4.493 as illustrative mode choices yields 5 s energy requirements of about 5 × 10⁹ or 10¹⁰ S/m. Those boundary conditions are illustrative. At v = 300 m/s, Rm ≈ 2.71 × 10⁻⁴ for the reference state and 0.377 at the largest tabulated conductivity. Both depend on the velocity selected.
 
+Earlier work recognized the loss problem. Shafranov [65] estimated that the current in a pressure-confined ring of minor radius about 1 cm would die away in about 10 µs without an external source to sustain it. Finkelstein and Rubinstein [64] argued that a self-field able to insulate the plasma from air would lose its energy to ohmic heat in the air boundary much faster than reported lifetimes. They inferred an external energy supply if the reported energies and times are accepted. Rañada et al. [12] took σ of order 10⁴ S/m in streamers at 15,500–18,000 K. They obtained a magnetic diffusivity of about 80 m²/s and stated that diffusion alone would destroy the streamers too quickly. The same conductivity in the last row of our table gives 1.26 × 10⁻⁴ s over 0.10 m.
+
+To reconcile this estimate with seconds, Rañada et al. argued that cold air between the streamers must be heated before current can spread, which delays helicity loss by several orders of magnitude. Insulating air can impede spreading, but it does not remove resistance inside a streamer. The proposed delay needs a resistive current-loop calculation. Their lifetimes of about 2.5, 10 and 22 s, for effective fields of 1, 2 and 3 T, are the times for radiated power to fall from 100 to 90 W during expansion at nearly conserved helicity. They are not resistive decay times. The later review [62] also relies on low resistivity and nearly conserved helicity.
+
+Tsui [13] proposed that a helicity-constrained field decays through successive force-free states whose time constants could add up to many seconds. The abstract gives no temperature or conductivity to compare with our reference state. Remaining force-free does not by itself prolong decay. With uniform σ and fixed k, a linear force-free field follows the exponential above. A longer lifetime requires a stated change in scale, conductivity or drive.
+
 ### 8A.2 Energy and buoyancy
 
 For a sphere 25 cm across, V ≈ 8.18 × 10⁻³ m³. At the reference density it contains about 0.69 g of gas. We distinguish stored energy from available heat and from the energy inferred from damage.
@@ -232,19 +240,46 @@ For a line at 600 nm, speeds of 30–300 m/s give line-of-sight shifts of approx
 | Persistent field follows the luminous body | Test C against a sustained external current | Reconstruct linkage and close the power budget |
 | No recoverable field | Reject only specified signals above calibrated limits | Weak, shielded, fast or geometrically suppressed fields remain possible |
 
-For a specified event class, predefine minimum linked flux, duration and permitted geometry. Reject a parameterized B or C if validated reconstructions exclude its required linkage during its whole allowed window. Report an inconclusive test if coverage is insufficient. External magnetometry alone generally cannot uniquely recover an internal magnetic topology. Laboratory controls are needed to test the reconstruction.
+For a specified event class, predefine minimum linked flux, duration and permitted geometry. Reject a parameterized B or C if validated reconstructions exclude its required linkage during its whole allowed window. Report an inconclusive test if coverage is insufficient. External magnetometry alone generally cannot uniquely recover an internal magnetic topology. An equilibrium whose field vanishes outside the plasma [70] leaves no external magnetic signal, corresponding to f_d = 0 in §10.1. Laboratory controls are needed to test the reconstruction.
 
 ## Chapter 11 — Conclusion
 
-The Hopfion hypothesis makes its strongest distinctive claim about the organization of magnetic flux during formation. The reference air plasma loses magnetic structure too quickly for free global relaxation or seconds of passive magnetic support. A short driven episode followed by a longer luminous flow remains an open possibility. The decisive comparison is the order and duration of linkage, circulation and light under controlled changes in magnetic drive. Until those data exist, a fluid ring remains a viable alternative.
+The Hopfion hypothesis makes its strongest distinctive claim about the organization of magnetic flux during formation. The reference air plasma loses magnetic structure too quickly for free global relaxation or seconds of passive magnetic support. This loss constraint builds on earlier resistive arguments [12, 64, 65]. A short driven episode followed by a longer luminous flow remains an open possibility. The decisive comparison is the order and duration of linkage, circulation and light under controlled changes in magnetic drive. Until those data exist, a fluid ring remains a viable alternative.
 
 ## Prior work and experimental comparisons
 
-Rañada, Trueba and Soler developed electromagnetic knot and linked-streamer models [8–12]. Kamchatnov constructed a topological MHD solution [26]. Smiet et al. simulated self-organization in resistive MHD [27]. Toroidal models and reports predate this proposal [47–50]. These precedents motivate the geometry. Our contribution is the comparison between formation and loss times, a quantitative projection test and an observation protocol that can distinguish alternatives.
+**Magnetic knots and the Hopf map.** Electromagnetic knots [8, 9] led to ball lightning models with linked magnetic lines [10, 11], linked hot streamers [11] and a force-free knot [12]. Refs. [11, 12] use the word knot. A 2006 review by Donoso, Trueba and Rañada states that its illustrated magnetic knot was built from the Hopf map, with linking number 1 for any two lines [62]. Valverde et al. later wrote that ball lightning had been hypothesized to be hopfions [73]. Faddeev, Niemi and coworkers proposed knotted plasma solitons [60, 61]. Kamchatnov constructed a topological MHD solution [26], and Smiet et al. simulated self-organization in resistive MHD [27].
 
-| Prior model or analogue | Mechanism or observation | Comparison needed |
+**Force-free fields and equilibria.** Finkelstein and Rubinstein tested a self-confined plasmoid against energy and lifetime constraints [64]. Tsui modeled ball lightning with a spherical force-free field [13, 63]. Wu and Chen [69] and Kaiser and Lortz [70] studied plasma balls confined by the atmosphere. Helicity or force-free structure alone does not show that separate flux tubes are linked.
+
+**Rings and vortex rings.** Shafranov analyzed a current-carrying MHD ring and used fluid vortices as a mathematical analogy [65]. Wooding proposed a plasma vortex ring [66]. Johnson placed most of the energy in a toroidal magnetic field [48]. Seward compared ball lightning with spinning plasma toroids and attributed a spherical appearance to spin [50, 67]. Funaro proposed rotating electromagnetic waves in toroidal regions, including forms that look spherical while retaining ring topology [68]. Keul reported toroidal observations [47].
+
+**Laboratory discharges and electromagnetic knots.** Alexeff and Rader photographed closed current loops in high-voltage discharges [75]. Koloc reported artificial luminous plasmoids lasting a few to many tens of milliseconds [49]. Zhao et al. observed a luminous sphere develop into a vortex ring [56]. Cameron suggested using antennas to ionize air in unusual geometries and revisit the knot hypothesis [71]. A later antenna design to generate such fields remains a numerical proposal [72].
+
+Ring formation, magnetic linkage and sustained light are separate claims. Evidence for one does not establish the others. The table compares the closest models on these points.
+
+| Prior model | Geometry and linkage | Lifetime treatment | Closest model here | What this work adds |
+|---|---|---|---|---|
+| Rañada et al. [11, 12] | Linked streamers in a ball | Seconds during expansion with nearly conserved helicity | Persistent knot without a driver | Formation and loss compared at one reference state |
+| Donoso et al. [62] | Knot built from the Hopf map | Qualitative, from low resistivity and helicity | Persistent knot without a driver | Separate tests of ideal fibration and a linked plasma core |
+| Faddeev, Niemi and coworkers [60, 61] | Knotted and linked flux tubes | No atmospheric lifetime | No direct match | Resistive scales for air |
+| Tsui [13, 63] | Spherical force-free field | Successive decay steps adding up to many seconds [13] | Persistent field without a driver | Conductivity required by stated decay modes |
+| Finkelstein and Rubinstein [64] | Plasmoid, then a glow discharge | Ohmic loss faster than reported lifetimes | Energy supply of C | Linkage test and a transient alternative |
+| Shafranov [65] | Thin ring with helical current | Current decay of about 10 µs at 1 cm | Undriven magnetic ring, linkage not claimed | Formation time and projection |
+| Wooding [66] | Plasma vortex ring | Not assessed here | A | Magnetic and flow histories tested separately |
+| Johnson [48] | Toroidal magnetic field | Lost charges replaced by a field–current interaction | Undriven magnetic ring, linkage not claimed | Independent tests of linkage and power |
+| Koloc [49] | Spheromak-like plasmoids | Reported a few to many tens of milliseconds | Undriven magnetic plasmoid, no direct match | Separate magnetic and optical histories |
+| Seward [50, 67] | Spinning hollow toroid | More than 200 ms reported at reduced pressure | Undriven magnetic ring, linkage not claimed | Axis ratios for a ring of fixed shape |
+| Funaro [68] | Toroidal or Hill-type vortex | Qualitative, from rotating waves | No direct match | Circulation, linkage and light tested separately |
+| Zhao et al. [56] | Luminous sphere that becomes a vortex ring | Hundreds of milliseconds after current ends | A | A magnetic test alongside the flow measurement |
+| Cameron et al. [71, 72] | Free-space knots [71], antenna-array knots [72] | Monochromatic fields, maintained by a source in [72] | Analogue of C's external source only | Loss times in a resistive plasma |
+
+Several of these comparisons rest on abstracts. The [verification report](VERIFICATION-REPORT.md) lists which sources were read in full text.
+
+**Contribution of this work.** Magnetic knots, force-free plasmoids, plasma rings and the rapid resistive loss of their fields all predate this proposal. We compare formation and loss times at one reference state, quantify the projection of an optically thin ring, and propose an observation protocol that separates three models by the order of linkage, circulation and light.
+
+| Other model or analogue | Mechanism or observation | Comparison needed |
 |---|---|---|
-| Magnetic knots and force-free plasmoids [10–13] | Magnetic organization | Apply the same conductivity and boundary tests |
 | Silicon networks and discharges [14, 44] | Oxidation can sustain light | Compare spectra and particle composition with [1] |
 | Charge deposition near a window [15] | External electrical supply | Measure source geometry and available current |
 | Water and microwave discharges [51, 52, 56] | Laboratory light and flow | Record magnetic and optical histories separately |
@@ -288,6 +323,8 @@ The temperature and intensity rows refer to the same Qinghai event [1, 2, 46]. I
 These systems differ in order parameters, stabilizing interactions and boundary conditions. Their success motivates controlled comparisons in air.
 
 ## Appendix A — Projection of an emitting ring
+
+Earlier authors attributed a round appearance of plasma rings to spin [50, 67], to a Hill-type vortex shape [68] or to contraction into compact loops, a statement by Alexeff and Rader quoted in [12]. Here we quantify a different case, a ring of fixed shape viewed with finite blur.
 
 Use the uniform, optically thin emitting region (√(x² + y²) − R)² + z² ≤ a². For R > a it has a hole, at R = a it pinches, and for R < a it is filled through the axis. The last case describes an emitting envelope and cannot establish the topology of a magnetic core.
 
@@ -446,3 +483,37 @@ A physical emitting envelope, detector saturation, optical blur and viewing sele
 [58] Franck, E., Hölzl, M., Lessig, A. & Sonnendrücker, E. (2015). Energy conservation and numerical stability for the reduced MHD models of the non-linear JOREK code. *ESAIM: Mathematical Modelling and Numerical Analysis* 49, 1331–1365. DOI: [10.1051/m2an/2015014](https://doi.org/10.1051/m2an/2015014)
 
 [59] Taylor, J.B. & Newton, S.L. (2015). Special topics in plasma confinement. *Journal of Plasma Physics* 81, 205810501. DOI: [10.1017/S0022377815000707](https://doi.org/10.1017/S0022377815000707)
+
+### Added in v0.9.2
+
+[60] Faddeev, L. & Niemi, A.J. (2000). Magnetic geometry and the confinement of electrically conducting plasmas. *Phys. Rev. Lett.* 85, 3416–3419. DOI: [10.1103/PhysRevLett.85.3416](https://doi.org/10.1103/PhysRevLett.85.3416)
+
+[61] Faddeev, L., Freyhult, L., Niemi, A.J. & Rajan, P. (2002). Shafranov's virial theorem and magnetic plasma confinement. *J. Phys. A: Math. Gen.* 35, L133–L139. DOI: [10.1088/0305-4470/35/11/101](https://doi.org/10.1088/0305-4470/35/11/101)
+
+[62] Donoso, J.M., Trueba, J.L. & Rañada, A.F. (2006). The riddle of ball lightning: a review. *The Scientific World Journal* 6, 254–278. DOI: [10.1100/tsw.2006.48](https://doi.org/10.1100/tsw.2006.48)
+
+[63] Tsui, K.H. (2001). Force-free field model of ball lightning. *Phys. Plasmas* 8, 687–689. DOI: [10.1063/1.1343511](https://doi.org/10.1063/1.1343511)
+
+[64] Finkelstein, D. & Rubinstein, J. (1964). Ball lightning. *Phys. Rev.* 135, A390–A396. DOI: [10.1103/PhysRev.135.A390](https://doi.org/10.1103/PhysRev.135.A390)
+
+[65] Shafranov, V.D. (1958). On magnetohydrodynamical equilibrium configurations. *Sov. Phys. JETP* 6, 545–554. Russian original: *Zh. Eksp. Teor. Fiz.* 33, 710–722 (1957). JETP: [e_006_03_0545](https://www.jetp.ras.ru/cgi-bin/dn/e_006_03_0545.pdf)
+
+[66] Wooding, E.R. (1963). Ball lightning. *Nature* 199, 272–273. DOI: [10.1038/199272a0](https://doi.org/10.1038/199272a0)
+
+[67] Seward, C. (2014). Ball lightning events explained as self-stable spinning high-density plasma toroids or atmospheric spheromaks. *IEEE Access* 2, 153–159. DOI: [10.1109/ACCESS.2014.2308476](https://doi.org/10.1109/ACCESS.2014.2308476)
+
+[68] Funaro, D. (2022). Ball lightning as plasma vortexes: a reinforcement of the conjecture. *Appl. Sci.* 12, 3451. DOI: [10.3390/app12073451](https://doi.org/10.3390/app12073451)
+
+[69] Wu, H.-M. & Chen, Y. (1989). Magnetohydrodynamic equilibrium of plasma ball lightning. *Phys. Fluids B* 1, 1753–1755. DOI: [10.1063/1.858903](https://doi.org/10.1063/1.858903)
+
+[70] Kaiser, R. & Lortz, D. (1995). Ball lightning as an example of a magnetohydrodynamic equilibrium. *Phys. Rev. E* 52, 3034–3044. DOI: [10.1103/PhysRevE.52.3034](https://doi.org/10.1103/PhysRevE.52.3034)
+
+[71] Cameron, R.P. (2018). Monochromatic knots and other unusual electromagnetic disturbances: light localised in 3D. *J. Phys. Commun.* 2, 015024. DOI: [10.1088/2399-6528/aa9761](https://doi.org/10.1088/2399-6528/aa9761)
+
+[72] Cameron, R.P., Löffler, W. & Stephan, K.D. (2021). Theoretical proposal for the experimental realisation of a monochromatic electromagnetic knot. *J. Opt.* 23, 064006. DOI: [10.1088/2040-8986/abfc33](https://doi.org/10.1088/2040-8986/abfc33)
+
+[73] Valverde, A.M. et al. (2020). Numerical simulation of knotted solutions for Maxwell equations. *Phys. Rev. E* 101, 063305. DOI: [10.1103/PhysRevE.101.063305](https://doi.org/10.1103/PhysRevE.101.063305)
+
+[74] Bode, B. (2026). Totally tangential C-links and electromagnetic knots. *Topology and its Applications* 384, 109803. DOI: [10.1016/j.topol.2026.109803](https://doi.org/10.1016/j.topol.2026.109803)
+
+[75] Alexeff, I. & Rader, M. (1995). Possible precursors of ball lightning – observation of closed loops in high-voltage discharges. *Fusion Technology* 27, 271–273. DOI: [10.13182/FST95-A30389](https://doi.org/10.13182/FST95-A30389)

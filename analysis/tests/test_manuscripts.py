@@ -30,9 +30,9 @@ def test_citations():
         text = path.read_text(encoding="utf-8")
         body, refs = re.split(r"^## (?:References|參考文獻)$", text, flags=re.M)
         ids = [int(i) for i in re.findall(r"^\[(\d+)\] ", refs, re.M)]
-        assert ids == list(range(1, 60))
+        assert ids == list(range(1, 76))
         dois = re.findall(r"DOI: \[(.*?)\]\(https://doi.org/(.*)\)$", refs, re.M)
-        assert len(dois) == len({x.lower() for x, _ in dois}) == 55
+        assert len(dois) == len({x.lower() for x, _ in dois}) == 70
         assert all(x == y for x, y in dois)
         cited = set()
         for group in re.findall(r"\[([1-9][0-9, –]*)\]", body):
@@ -44,11 +44,11 @@ def test_citations():
 
 def test_version_and_local_links():
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text())
-    assert cff["version"] == cff["preferred-citation"]["version"] == "0.9.1"
+    assert cff["version"] == cff["preferred-citation"]["version"] == "0.9.2"
     assert cff["preferred-citation"]["title"] == PAPERS[0].read_text().splitlines()[0][2:]
     for path in [*PAPERS, *ROOT.glob("README*.md"), *ROOT.glob("markdown/*/VERIFICATION*.md")]:
         text = path.read_text()
-        assert "v0.9" in text and "2026-12-15" in text
+        assert "v0.9.2" in text and "2026-12-22" in text
         for link in re.findall(r"\]\(([^)]+)\)", text):
             if link.startswith(("https:", "mailto:")):
                 continue
